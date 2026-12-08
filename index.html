@@ -3,51 +3,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>문학 북토크 서치</title>
-  <meta name="description" content="2026.12 ~ 2027.02 한국문학 북토크 66건을 한눈에. 작가·책·도서관·서점으로 검색하고 공식 신청 링크로 바로 이동하세요." />
-  <meta name="theme-color" content="#F6F9FC" />
-  <meta property="og:title" content="문학 북토크 서치" />
-  <meta property="og:description" content="2026.12 ~ 2027.02 한국문학 북토크 66건 — 작가·책·장소로 검색하고 공식 링크로 신청하세요." />
+  <title>고북고북 Go book Go Book talk</title>
+  <meta name="description" content="고북고북 — 2026.12 ~ 2027.02 한국문학 북토크 66건을 한눈에. 작가·책·도서관·서점으로 검색하고 공식 신청 링크로 바로 이동하세요." />
+  <meta name="theme-color" content="#FCF0D8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1A2219" media="(prefers-color-scheme: dark)" />
+  <meta property="og:title" content="고북고북 Go book Go Book talk" />
+  <meta property="og:description" content="고북고북 — 2026.12 ~ 2027.02 한국문학 북토크 66건. 작가·책·장소로 검색하고 공식 링크로 신청하세요." />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="고북고북" />
+  <meta property="og:image" content="https://gobook-gobook.github.io/booktalk-search/assets/logo.jpg" />
+  <meta property="og:locale" content="ko_KR" />
+  <link rel="icon" type="image/png" href="assets/apple-touch-icon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
+    /* 팔레트는 로고 이미지에서 직접 뽑았다 — 크림 #FCF0D8 / 딥 포레스트 #3B533D */
     :root {
-      --bg: #F6F9FC;
-      --bg-elevated: #FFFFFF;
-      --bg-muted: #ECF2F8;
-      --ink: #0F172A;
-      --ink-sub: #475569;
-      --ink-faint: #64748B;
-      --border: #E2E8F0;
-      --accent: #2563EB;
-      --accent-soft: #EFF6FF;
-      --accent-ink: #FFFFFF;
-      --sage: #0D9488;
-      --sage-soft: #CCFBF1;
-      --gold: #0284C7;
-      --gold-soft: #E0F2FE;
-      --shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
-      --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-serif: 'Hahmlet', Georgia, serif;
-      --font-mono: 'JetBrains Mono', monospace;
+      --bg: #FCF0D8;
+      --bg-elevated: #FFFBF0;
+      --bg-muted: #F4E6C9;
+      --header-bg: #FCF0D8;
+      --ink: #2C3F2E;
+      --ink-sub: #57684F;
+      --ink-faint: #77826B;
+      --border: #E6D6B7;
+      --border-strong: #CDB995;
+      --accent: #3B533D;
+      --accent-soft: #E6EDDF;
+      --accent-ink: #FCF0D8;
+      --sage: #5F7A5C;
+      --sage-soft: #E2EBDC;
+      --gold: #9C6B33;
+      --gold-soft: #F7E5CD;
+      --shadow: 0 2px 10px rgba(59, 83, 61, 0.07);
+      --shadow-lift: 0 8px 24px rgba(59, 83, 61, 0.10);
+      --font-sans: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Segoe UI', system-ui, sans-serif;
+      --font-display: 'Gowun Dodum', 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif;
+      --font-serif: 'Gowun Dodum', 'Nanum Myeongjo', Georgia, serif;
+      --font-mono: 'Quicksand', 'IBM Plex Sans KR', 'Segoe UI', system-ui, sans-serif;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0B1120;
-        --bg-elevated: #151E32;
-        --bg-muted: #1E293B;
-        --ink: #F8FAFC;
-        --ink-sub: #CBD5E1;
-        --ink-faint: #94A3B8;
-        --border: #26334D;
-        --accent: #60A5FA;
-        --accent-soft: #172554;
-        --accent-ink: #0B1120;
-        --sage: #2DD4BF;
-        --sage-soft: #134E4A;
-        --gold: #38BDF8;
-        --gold-soft: #0C4A6E;
+        --bg: #1A2219;
+        --bg-elevated: #232C21;
+        --bg-muted: #2C3729;
+        --header-bg: #232C21;
+        --ink: #F4EEDC;
+        --ink-sub: #C4CBBA;
+        --ink-faint: #96A18C;
+        --border: #3A4636;
+        --border-strong: #4C5A47;
+        --accent: #AFC7A3;
+        --accent-soft: #2F3D2B;
+        --accent-ink: #1A2219;
+        --sage: #9BBE8F;
+        --sage-soft: #2C3B29;
+        --gold: #D3A473;
+        --gold-soft: #3D3226;
         --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+        --shadow-lift: 0 12px 28px rgba(0, 0, 0, 0.45);
       }
     }
 
@@ -69,46 +86,96 @@
     .app-shell {
       max-width: 960px;
       margin: 0 auto;
-      padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+      padding: 18px 16px calc(36px + env(safe-area-inset-bottom));
       min-width: 0;
     }
 
-    .masthead {
-      border-bottom: 1.5px solid var(--ink);
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
-      flex-wrap: wrap;
+    /* ── 상단 로고 헤더 ── */
+    .site-header {
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 22px 16px 20px;
     }
 
-    .masthead-kicker {
+    .site-header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .logo-plate {
+      background: #FCF0D8; /* 로고 원본 배경에서 추출한 크림색 */
+      border-radius: 20px;
+      padding: 10px 14px;
+      width: min(100%, 340px);
+      line-height: 0;
+      box-shadow: var(--shadow);
+    }
+
+    .logo-plate img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .site-titles {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .site-title {
+      font-family: var(--font-display);
+      font-size: 27px;
+      font-weight: 400;
+      margin: 0;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .site-title-en {
+      display: block;
       font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 4px;
-      font-weight: 600;
+      margin: 3px 0 0;
     }
 
-    .masthead h1 {
-      font-family: var(--font-serif);
-      font-size: 26px;
-      font-weight: 700;
-      margin: 0;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-    }
-
-    .masthead-meta {
+    .site-sub {
       font-size: 13px;
       color: var(--ink-sub);
+      margin: 8px 0 0;
+    }
+
+    @media (min-width: 700px) {
+      .logo-plate {
+        width: 380px;
+      }
+      .site-title {
+        font-size: 31px;
+      }
+    }
+
+    .toolbar {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .toolbar .status-line {
+      flex: 1 1 auto;
+      margin-bottom: 0;
     }
 
     .saved-pill {
@@ -387,9 +454,9 @@
     }
 
     .talk-title {
-      font-family: var(--font-sans);
-      font-size: 17px;
-      font-weight: 700;
+      font-family: var(--font-display);
+      font-size: 17.5px;
+      font-weight: 400;
       margin: 0;
       line-height: 1.42;
       letter-spacing: -0.015em;
@@ -507,7 +574,7 @@
     .detail-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(20, 17, 14, 0.52);
+      background: rgba(44, 63, 46, 0.55);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -589,19 +656,19 @@
   </style>
 </head>
 <body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="logo-plate">
+        <img src="assets/logo.jpg" width="1007" height="514" alt="고북고북 — 책을 인 거북이 로고" />
+      </div>
+      <div class="site-titles">
+        <h1 class="site-title">고북고북 <span class="site-title-en">Go book Go Book talk</span></h1>
+        <p class="site-sub">2026.12 ~ 2027.02 · 한국문학 북토크 66건을 한곳에 모았어요</p>
+      </div>
+    </div>
+  </header>
+
   <div class="app-shell">
-    <header class="masthead">
-      <div>
-        <div class="masthead-kicker">2026.12 ~ 2027.02 · LITERARY SALON</div>
-        <h1>문학 북토크 서치</h1>
-      </div>
-      <div class="masthead-meta">
-        <button id="savedToggle" class="saved-pill" type="button">
-          <span aria-hidden="true">♥</span>
-          <span>찜한 모임 <span id="favCount">0</span></span>
-        </button>
-      </div>
-    </header>
 
     <div class="search-box">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -633,15 +700,21 @@
       </div>
     </div>
 
-    <div class="status-line">
-      <span id="resultCount">총 66개의 문학 북토크</span>
-      <span class="refresh-link" style="color: var(--ink-faint); font-weight: 500;">2026.12.08 기준</span>
+    <div class="toolbar">
+      <div class="status-line">
+        <span id="resultCount">고북고북이 모은 북토크 66건</span>
+        <span class="refresh-link" style="color: var(--ink-faint); font-weight: 500;">2026.12.08 기준</span>
+      </div>
+      <button id="savedToggle" class="saved-pill" type="button">
+        <span aria-hidden="true">♥</span>
+        <span>찜한 모임 <span id="favCount">0</span></span>
+      </button>
     </div>
 
     <main id="cardsContainer" class="cards-grid"></main>
 
     <footer style="margin-top:20px; padding:12px 14px; border-radius:12px; background:var(--bg-muted); font-size:12.5px; color:var(--ink-sub); line-height:1.5;">
-      <strong>3개월(2026.12 ~ 2027.02)</strong> 일정 66건이 담겨 있어요. 1~2월 도서관·서점 북토크는 개최 2~4주 전에 새로 열리는 경우가 많으니, 신청 전에 각 카드의 <em>공식 사이트</em>에서 일정과 접수를 다시 확인해 주세요.<br/>
+      <strong>고북고북</strong> · 3개월(2026.12 ~ 2027.02) 일정 66건이 담겨 있어요. 1~2월 도서관·서점 북토크는 개최 2~4주 전에 새로 열리는 경우가 많으니, 신청 전에 각 카드의 <em>공식 사이트</em>에서 일정과 접수를 다시 확인해 주세요.<br/>
       <span style="opacity:0.85;">※ <strong>2026 책 읽는 대한민국</strong>(출판진흥원) 연말 대표 행사는 11월에 마무리되었습니다.</span>
     </footer>
   </div>
@@ -1823,8 +1896,8 @@
 
       document.getElementById("resultCount").textContent =
         filtered.length === BOOKTALKS.length
-          ? `총 ${filtered.length}개의 문학 북토크`
-          : `검색 결과 ${filtered.length}개 (전체 ${BOOKTALKS.length}개)`;
+          ? `고북고북이 모은 북토크 ${filtered.length}건`
+          : `고른 북토크 ${filtered.length}건 (전체 ${BOOKTALKS.length}건)`;
 
       const container = document.getElementById("cardsContainer");
       container.innerHTML = "";
@@ -1834,7 +1907,7 @@
         empty.className = "empty-state";
         empty.innerHTML = `
           <strong>조건에 맞는 북토크가 없어요</strong>
-          <p>검색어나 필터를 바꾸거나, 새 북토크를 더 찾아달라고 요청해 보세요.</p>
+          <p>검색어나 필터를 바꾸거나, 고북고북에게 새 북토크를 더 찾아달라고 해 보세요.</p>
           <button class="btn btn-primary" type="button" id="resetFilters" style="display:inline-flex; width:auto; padding:10px 16px;">필터 초기화</button>
         `;
         container.appendChild(empty);
