@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>문학 북토크 서치</title>
+  <meta name="description" content="2026.12 ~ 2027.02 한국문학 북토크 66건을 한눈에. 작가·책·도서관·서점으로 검색하고 공식 신청 링크로 바로 이동하세요." />
+  <meta name="theme-color" content="#F6F9FC" />
+  <meta property="og:title" content="문학 북토크 서치" />
+  <meta property="og:description" content="2026.12 ~ 2027.02 한국문학 북토크 66건 — 작가·책·장소로 검색하고 공식 링크로 신청하세요." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #F6F9FC;
+      --bg-elevated: #FFFFFF;
+      --bg-muted: #ECF2F8;
+      --ink: #0F172A;
+      --ink-sub: #475569;
+      --ink-faint: #64748B;
+      --border: #E2E8F0;
+      --accent: #2563EB;
+      --accent-soft: #EFF6FF;
+      --accent-ink: #FFFFFF;
+      --sage: #0D9488;
+      --sage-soft: #CCFBF1;
+      --gold: #0284C7;
+      --gold-soft: #E0F2FE;
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+      --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Hahmlet', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0B1120;
+        --bg-elevated: #151E32;
+        --bg-muted: #1E293B;
+        --ink: #F8FAFC;
+        --ink-sub: #CBD5E1;
+        --ink-faint: #94A3B8;
+        --border: #26334D;
+        --accent: #60A5FA;
+        --accent-soft: #172554;
+        --accent-ink: #0B1120;
+        --sage: #2DD4BF;
+        --sage-soft: #134E4A;
+        --gold: #38BDF8;
+        --gold-soft: #0C4A6E;
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+      min-width: 0;
+    }
+
+    .masthead {
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .masthead-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .masthead h1 {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .masthead-meta {
+      font-size: 13px;
+      color: var(--ink-sub);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .saved-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+
+    .saved-pill.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--ink-faint);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 38px 12px 42px;
+      font-size: 15px;
+      font-family: var(--font-sans);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      box-shadow: var(--shadow);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--bg-muted);
+      color: var(--ink-sub);
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 13px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+      min-width: 0;
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      min-width: 0;
+    }
+
+    .chip-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex: 0 0 auto;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--bg-elevated);
+      color: var(--ink-sub);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .chip.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+      font-weight: 600;
+    }
+
+    .chip.secondary.active {
+      background: var(--sage);
+      color: #FFFFFF;
+      border-color: var(--sage);
+    }
+
+    .status-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--ink-sub);
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .refresh-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    @media (min-width: 700px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .month-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--bg-muted);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .month-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-sub);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 4px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+
+    .month-tab.active {
+      background: var(--bg-elevated);
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .talk-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      position: relative;
+    }
+
+    .talk-card.is-fav {
+      border-color: var(--accent);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .badge-dday {
+      font-family: var(--font-mono);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge-genre {
+      background: var(--bg-muted);
+      color: var(--ink-sub);
+    }
+
+    .badge-free {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .badge-hot {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .badge-new {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .fav-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--ink-faint);
+      flex: 0 0 auto;
+      font-size: 16px;
+      transition: transform 0.12s, background 0.15s, border-color 0.15s;
+    }
+
+    .fav-btn:active {
+      transform: scale(0.9);
+    }
+
+    .fav-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .talk-title {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.42;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .talk-author {
+      font-size: 13.5px;
+      color: var(--accent);
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .talk-desc {
+      font-size: 13.5px;
+      color: var(--ink-sub);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .talk-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 13.5px;
+      color: var(--ink-sub);
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      line-height: 1.45;
+    }
+
+    .talk-date-line {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--ink-sub);
+      background: var(--bg);
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+    }
+
+    .meta-label {
+      flex: 0 0 38px;
+      font-weight: 600;
+      color: var(--ink-faint);
+      font-size: 12.5px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .btn {
+      flex: 1;
+      text-align: center;
+      min-height: 40px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      color: var(--ink-sub);
+    }
+
+    .empty-state p {
+      margin: 8px 0 14px;
+      font-size: 14px;
+    }
+
+    .detail-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 17, 14, 0.52);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px 12px calc(16px + env(safe-area-inset-bottom));
+    }
+
+    .detail-backdrop.open {
+      display: flex;
+    }
+
+    .detail-sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .detail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .detail-close {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-sub);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    .detail-url-box {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-sub);
+      background: var(--bg-muted);
+      padding: 8px 10px;
+      border-radius: 8px;
+      word-break: break-all;
+      user-select: all;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(28px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s, transform 0.18s;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="masthead">
+      <div>
+        <div class="masthead-kicker">2026.12 ~ 2027.02 · LITERARY SALON</div>
+        <h1>문학 북토크 서치</h1>
+      </div>
+      <div class="masthead-meta">
+        <button id="savedToggle" class="saved-pill" type="button">
+          <span aria-hidden="true">♥</span>
+          <span>찜한 모임 <span id="favCount">0</span></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input id="searchInput" class="search-input" type="search" placeholder="작가, 책 제목, 도서관·서점 검색..." autocomplete="off" />
+      <button id="clearSearch" class="clear-btn" type="button" aria-label="검색어 지우기">×</button>
+    </div>
+
+    <div class="filter-bar">
+      <div class="month-tabs" id="monthChips" role="tablist" aria-label="월별 필터">
+        <button class="month-tab active" data-month="all" type="button">전체</button>
+        <button class="month-tab" data-month="2026-12" type="button">12월</button>
+        <button class="month-tab" data-month="2027-01" type="button">1월</button>
+        <button class="month-tab" data-month="2027-02" type="button">2월</button>
+      </div>
+      <div class="chip-row" id="quickChips" role="group" aria-label="빠른 필터">
+        <button class="chip secondary" data-free="true" type="button">무료</button>
+        <button class="chip secondary" data-new="true" type="button">새로 추가됨</button>
+        <button class="chip secondary" data-region="서울" type="button">서울</button>
+        <button class="chip secondary" data-region="경기·지방" type="button">경기·지방</button>
+        <button class="chip" data-genre="소설" type="button">소설</button>
+        <button class="chip" data-genre="에세이" type="button">에세이</button>
+        <button class="chip" data-genre="시" type="button">시</button>
+        <button class="chip" data-genre="비평·인문" type="button">비평·인문</button>
+        <button class="chip secondary" data-sns="true" type="button">인스타·SNS</button>
+        <button class="chip secondary" data-blog="true" type="button">블로그</button>
+      </div>
+    </div>
+
+    <div class="status-line">
+      <span id="resultCount">총 66개의 문학 북토크</span>
+      <span class="refresh-link" style="color: var(--ink-faint); font-weight: 500;">2026.12.08 기준</span>
+    </div>
+
+    <main id="cardsContainer" class="cards-grid"></main>
+
+    <footer style="margin-top:20px; padding:12px 14px; border-radius:12px; background:var(--bg-muted); font-size:12.5px; color:var(--ink-sub); line-height:1.5;">
+      <strong>3개월(2026.12 ~ 2027.02)</strong> 일정 66건이 담겨 있어요. 1~2월 도서관·서점 북토크는 개최 2~4주 전에 새로 열리는 경우가 많으니, 신청 전에 각 카드의 <em>공식 사이트</em>에서 일정과 접수를 다시 확인해 주세요.<br/>
+      <span style="opacity:0.85;">※ <strong>2026 책 읽는 대한민국</strong>(출판진흥원) 연말 대표 행사는 11월에 마무리되었습니다.</span>
+    </footer>
+  </div>
+
+  <div id="detailBackdrop" class="detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="detail-sheet">
+      <div class="detail-head">
+        <div>
+          <div id="modalBadges" class="badges" style="margin-bottom:6px;"></div>
+          <h2 id="modalTitle" class="talk-title"></h2>
+        </div>
+        <button id="modalClose" class="detail-close" type="button" aria-label="닫기">×</button>
+      </div>
+      <p id="modalAuthor" class="talk-author"></p>
+      <p id="modalBook" class="talk-desc"></p>
+      <div class="meta-list">
+        <div class="meta-row"><span class="meta-label">일시</span><span id="modalDate"></span></div>
+        <div class="meta-row"><span class="meta-label">장소</span><span id="modalPlace"></span></div>
+        <div class="meta-row"><span class="meta-label">비용</span><span id="modalFee"></span></div>
+        <div class="meta-row"><span class="meta-label">안내</span><span id="modalNote"></span></div>
+      </div>
+      <div id="modalUrlBox" class="detail-url-box"></div>
+      <div class="card-actions" style="flex-wrap:wrap;">
+        <a id="modalOfficialLink" class="btn btn-primary" href="#" target="_blank" rel="noopener">공식 사이트 열기 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function todayString() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+    const TODAY_STR = todayString();
+
+    const BOOKTALKS = [
+      {
+        id: "bt-20261209-daegu",
+        title: "박상봉 시인 · 권태현 작가 북토크",
+        author: "박상봉 시인 · 권태현 작가 (김완준 대담)",
+        book: "『불 꺼진 너의 단어 곁에서』 · 『누굴 닮아 예쁜가?』",
+        genre: "시",
+        region: "경기·지방",
+        place: "대구 수성구 물레책방",
+        date: "2026-12-09",
+        time: "18:00",
+        fee: "문의 확인",
+        isFree: false,
+        note: "40여 년 문우의 인연 · 사인회 진행",
+        url: "https://www.imaeil.com/page/view/2026120110195943751"
+      },
+      {
+        id: "bt-20261209-guri",
+        title: "허희 문학평론가 <노벨상 수상 작가 앤 카슨 함께 읽기>",
+        author: "허희 문학평론가",
+        book: "『빨강의 자서전』 · 『녹스』",
+        genre: "시",
+        region: "경기·지방",
+        place: "구리 동원서적 (경춘로 210)",
+        date: "2026-12-09",
+        time: "19:30 ~ 21:30",
+        fee: "무료",
+        isFree: true,
+        note: "구리시민 성인 20명 내외 · 구리시립도서관 접수",
+        url: "https://onpamedia.com/guri-inchang-library-anne-carson/"
+      },
+      {
+        id: "bt-20261210-kyobo",
+        title: "교보문고 보라토크 - '공백' 편",
+        author: "공백 (현대문학가 · 수필가)",
+        book: "유튜브 〈공백의 책단장〉 · 문학과 글쓰기",
+        genre: "에세이",
+        region: "서울",
+        source: "서점",
+        place: "광화문 교보빌딩 23층 대산홀",
+        date: "2026-12-10",
+        time: "19:40 ~ 21:10",
+        fee: "무료",
+        isFree: true,
+        note: "당첨 발표 12/8(화)",
+        url: "https://store.kyobobook.co.kr/culture/bora-show/881"
+      },
+      {
+        id: "bt-20261211-yes24",
+        title: "예스24 올해의 책 <읽는 사이> 북토크",
+        author: "정문정 · 김혜영 · 손원우 등",
+        book: "『나쁜 일이 있어도 나쁜 날은 아니야』 · 『빵충 사육 준수 사항』 등",
+        genre: "에세이",
+        region: "서울",
+        source: "SNS·X",
+        place: "카페꼼마 · 예스24 매장",
+        date: "2026-12-11",
+        time: "12/10~12 릴레이",
+        fee: "티켓 예매",
+        isFree: false,
+        note: "X(@yes24_official) · 앤 카슨 대담 포함 12개 프로그램",
+        url: "https://event.yes24.com/result/2026?p=program"
+      },
+      {
+        id: "bt-20261211-annecarson-x",
+        title: "노벨문학상 앤 카슨 대표작 깊게 만나보기",
+        author: "강윤정(편집자K) · 박혜진(민음사) · 김준섭(한겨레)",
+        book: "『빨강의 자서전』 · 『남편의 아름다움』 · 『레드 닥』",
+        genre: "비평·인문",
+        region: "서울",
+        source: "SNS·X",
+        place: "서울 중구 충무아트센터 씨네마 B1",
+        date: "2026-12-11",
+        time: "19:00",
+        fee: "10,000원",
+        isFree: false,
+        note: "X(@hani_book) · 정원 90명 · 기념 선물 증정",
+        url: "https://x.com/hani_book/status/2128756275559497733"
+      },
+      {
+        id: "bt-20261211-jeonju-x",
+        title: "유지영 작가 『심장 듣기』 전주 북토크",
+        author: "유지영 작가 (『말하는 몸』 공저)",
+        book: "『심장 듣기』",
+        genre: "에세이",
+        region: "경기·지방",
+        source: "SNS·X",
+        place: "전주 책방토닥토닥",
+        date: "2026-12-11",
+        time: "19:00",
+        fee: "문의 확인",
+        isFree: false,
+        note: "X(@todakbookshop) · 구글폼 참가 신청",
+        url: "https://x.com/todakbookshop/status/2128063177086955730"
+      },
+      {
+        id: "bt-20261211-seoullib",
+        title: "김지수 작가 『의젓한 사람들』 (작가힙톡)",
+        author: "김지수 작가",
+        book: "『의젓한 사람들』",
+        genre: "에세이",
+        region: "서울",
+        place: "서울도서관",
+        date: "2026-12-11",
+        time: "19:00 ~ 20:30",
+        fee: "무료",
+        isFree: true,
+        note: "불안의 시대를 의젓하게 살아가는 법",
+        url: "https://seoulzine.com/14862"
+      },
+      {
+        id: "bt-20261211-siheung",
+        title: "엄혜숙 작가 『100일 동안 매일』 (작가힙톡)",
+        author: "엄혜숙 작가·번역가",
+        book: "『100일 동안 매일』 · 번역과 독자와의 만남",
+        genre: "에세이",
+        region: "서울",
+        place: "금천구 시흥도서관",
+        date: "2026-12-11",
+        time: "18:30 ~ 20:00",
+        fee: "무료",
+        isFree: true,
+        note: "서울형 작가와의 만남 작가힙톡 · 금천구립도서관 접수",
+        url: "https://seoulzine.com/14862"
+      },
+      {
+        id: "bt-20261212-gwangju",
+        title: "조익수 작가와의 만남 <질문타임은 자유시간이다>",
+        author: "조익수 작가",
+        book: "『질문타임』",
+        genre: "에세이",
+        region: "경기·지방",
+        place: "광주 동구 책정원도서관 3층 모둠실",
+        date: "2026-12-12",
+        time: "14:00 ~ 15:00",
+        fee: "무료",
+        isFree: true,
+        note: "선착순 30명 · 동구도서관 누리집·전화 신청",
+        url: "https://www.welfarehello.com/community/hometownNews/2026-%EC%B1%85%EC%A0%95%EC%9B%90%EB%8F%84%EC%84%9C%EA%B4%80-%EC%A1%B0%EC%9D%B5%EC%88%98-%EC%9E%91%EA%B0%80%EC%99%80%EC%9D%98-%EB%A7%8C%EB%82%A8-%EC%B0%B8%EC%97%AC%EC%9E%90-%EB%AA%A8%EC%A7%91--b73e8ce5-8eaf-4757-a8cf-1ce9a6a72523"
+      },
+      {
+        id: "bt-20261212-kimyidum-x",
+        title: "김이듬 시인 『그녀한테 내가 간다고 말해줘』 북토크",
+        author: "김이듬 시인 · 정원 문학평론가 진행",
+        book: "『그녀한테 내가 간다고 말해줘』 (교유서가 시집)",
+        genre: "시",
+        region: "서울",
+        source: "SNS·X",
+        place: "은평구 불광문고 수련점 (연서로 71 2층)",
+        date: "2026-12-12",
+        time: "15:00 ~ 17:00",
+        fee: "문의 확인",
+        isFree: false,
+        note: "X(@bkbook1996) · 불광문고 아홉 번째 북토크",
+        url: "https://x.com/bkbook1996/status/2128433398385610994"
+      },
+      {
+        id: "bt-20261215-aladin-x",
+        title: "<그림 같은 말> 출간 기념 조민진 × 정여울 북토크",
+        author: "조민진 작가 · 정여울 작가",
+        book: "『그림 같은 말』",
+        genre: "에세이",
+        region: "서울",
+        source: "SNS·X",
+        place: "서울 마포구 언제라도 여행 (잔다리로 65 2층)",
+        date: "2026-12-15",
+        time: "19:30",
+        fee: "알라딘 확인",
+        isFree: false,
+        note: "X(@aladinbook) · 알라딘 이벤트 페이지 접수",
+        url: "https://www.aladin.co.kr/events/wevent.aspx?EventId=318699"
+      },
+      {
+        id: "bt-20261216-podo-sns",
+        title: "김민정 시인 북토크 (북적북적 × 난다 in 포도책방)",
+        author: "김민정 시인",
+        book: "국립목포대학교 국어국문학전공 주최",
+        genre: "시",
+        region: "경기·지방",
+        source: "SNS·X",
+        place: "목포 포도책방",
+        date: "2026-12-16",
+        time: "19:00",
+        fee: "문의 확인",
+        isFree: false,
+        note: "Threads(@podo.books.1) · 12/16부터 책 전시 병행",
+        url: "https://www.threads.com/@podo.books.1"
+      },
+      {
+        id: "bt-20261216-dogok",
+        title: "김혼비 저자강연 <쓰는 사람의 시선을 갖는다는 것>",
+        author: "김혼비 에세이스트",
+        book: "일상이 글감이 되는 독서와 쓰기",
+        genre: "에세이",
+        region: "서울",
+        place: "도곡정보문화도서관 5층 문화살롱",
+        date: "2026-12-16",
+        time: "19:00 ~ 21:00",
+        fee: "무료",
+        isFree: true,
+        hot: "잔여 5석",
+        note: "12/15 18시 마감 · 강남구통합도서관 로그인 필요",
+        url: "https://library.gangnam.go.kr/dogoklib/menu/10116/program/30013/lectureDetail.do?currentPageNo=1&searchCategory=&manageCd=MA&searchStatusCd=&lectureIdx=34293"
+      },
+      {
+        id: "bt-20261218-songijeong",
+        title: "윤고은 작가 × 윤경희 평론가 『테니스 나무』 북토크",
+        author: "윤고은 소설가 · 윤경희 문학평론가",
+        book: "『테니스 나무』",
+        genre: "소설",
+        region: "서울",
+        place: "중구 손기정문화도서관 1층 라운지",
+        date: "2026-12-18",
+        time: "19:00 ~ 21:00",
+        fee: "무료",
+        isFree: true,
+        note: "성인 30명(대기 10명) · 중구구립도서관 누리집",
+        url: "https://tamtamnewsletter.com/a/2026-12-04/jung/jung-yoon-gooeun"
+      },
+      {
+        id: "bt-20261218-heejung",
+        title: "희정 작가 『죽은 다음』 (작가힙톡)",
+        author: "희정 작가",
+        book: "『죽은 다음』",
+        genre: "비평·인문",
+        region: "서울",
+        place: "서울도서관",
+        date: "2026-12-18",
+        time: "19:00 ~ 20:30",
+        fee: "무료",
+        isFree: true,
+        note: "죽음의 곁에서 발견한 애도의 의미",
+        url: "https://seoulzine.com/14862"
+      },
+      {
+        id: "bt-20261218-euntteurak",
+        title: "태원준 작가 <여행은 원래 이런 거야?>",
+        author: "태원준 여행작가",
+        book: "부모님과 싸우지 않고 여행하는 법",
+        genre: "에세이",
+        region: "서울",
+        place: "은평구 은뜨락도서관 3층 꿈뜨락",
+        date: "2026-12-18",
+        time: "19:00 ~ 21:00",
+        fee: "무료",
+        isFree: true,
+        note: "지역주민 50명 선착순 · 은뜨락도서관 누리집",
+        url: "http://www.hfire.or.kr/index.php?document_srl=3113293&mid=sub06_library&page=1"
+      },
+      {
+        id: "bt-20261219-kimaeran",
+        title: "김애란 소설가 북토크 <우리는 왜 서로의 이야기를 읽는가>",
+        author: "김애란 소설가 · 이다혜 진행",
+        book: "『그랬다고 적었다』 · 『안녕이라 그랬어』",
+        genre: "소설",
+        region: "경기·지방",
+        source: "도서관",
+        place: "고양시립 화정도서관 지하 1층 꽃마루",
+        date: "2026-12-19",
+        time: "17:00 ~ 18:30",
+        fee: "무료",
+        isFree: true,
+        note: "고양 독서동아리 축제 <책은 핑계고> · 정원 45명 사전신청",
+        url: "https://ggzine.com/17642"
+      },
+      {
+        id: "bt-20261220-gyeonggi",
+        title: "최진영 작가 초청 북토크 <소설이라는 선물>",
+        author: "최진영 소설가",
+        book: "『구의 증명』 · 『해가 지는 곳으로』",
+        genre: "소설",
+        region: "경기·지방",
+        place: "수원 경기도서관 지하 1층 플래닛 경기홀",
+        date: "2026-12-20",
+        time: "오후 (공지 확인)",
+        fee: "무료",
+        isFree: true,
+        note: "플래닛을 만나다 · 창작 뒷이야기 및 질의응답",
+        url: "https://www.newspim.com/news/view/20261118000288"
+      },
+      {
+        id: "bt-20261220-jeongbora",
+        title: "정보라 작가 북토크 『이름 없는 것들의 밤』",
+        author: "정보라 소설가",
+        book: "『이름 없는 것들의 밤』",
+        genre: "소설",
+        region: "경기·지방",
+        source: "SNS·X",
+        place: "골목책방 서성이다",
+        date: "2026-12-20",
+        time: "15:00",
+        fee: "공지 확인",
+        isFree: false,
+        note: "Threads(@walking_with_book) · 네이버폼 신청",
+        url: "https://www.threads.com/@walking_with_book"
+      },
+      {
+        id: "bt-20261214-leesula",
+        title: "<경계로 지은 집> 김인정 × 이슬아 북토크",
+        author: "김인정 · 이슬아 작가",
+        book: "『경계로 지은 집』",
+        genre: "에세이",
+        region: "서울",
+        source: "서점",
+        place: "서울 중구 알라딘빌딩 1층 강연장",
+        date: "2026-12-14",
+        time: "19:00",
+        fee: "알라딘 확인",
+        isFree: false,
+        note: "신청기간 11/30 ~ 12/10",
+        url: "https://www.aladin.mom/events/wevent_author.aspx"
+      },
+      {
+        id: "bt-20261217-seoije",
+        title: "진부낭독회 · 서이제 소설가 <내 몸은 최선을 다해>",
+        author: "서이제 소설가",
+        book: "『내 몸은 최선을 다해』",
+        genre: "소설",
+        region: "서울",
+        source: "서점",
+        place: "합정역 진부책방 (마포구 양화로8길 13 2층)",
+        date: "2026-12-17",
+        time: "저녁 (예약 페이지 확인)",
+        fee: "유료 예약",
+        isFree: false,
+        note: "합정역 진부책방 낭독회 프로그램",
+        url: "https://jinbubooks.com/events"
+      },
+      {
+        id: "bt-20261219-yojo",
+        title: "<책방의 비밀 계단> 유희경 × 요조 북토크",
+        author: "유희경 시인 · 요조 작가",
+        book: "『책방의 비밀 계단』",
+        genre: "에세이",
+        region: "서울",
+        source: "서점",
+        place: "서울 중구 알라딘빌딩 1층 강연장",
+        date: "2026-12-19",
+        time: "14:00",
+        fee: "알라딘 확인",
+        isFree: false,
+        note: "신청기간 11/23 ~ 12/17",
+        url: "https://www.aladin.mom/events/wevent_author.aspx"
+      },
+      {
+        id: "bt-20261226-snu",
+        title: "서울대 <남북 작가와 함께하는 문학창작워크숍>",
+        author: "남북작가·탈북작가 공동창작집 참여 작가진",
+        book: "소설·시 창작 강연, 북토크 및 서울 문학기행 (6회)",
+        genre: "비평·인문",
+        region: "서울",
+        source: "대학·기관",
+        place: "서울대학교 인문대학 1동 101·102호",
+        date: "2026-12-26",
+        time: "매주 토 15:00 ~ 17:00 (~1/30)",
+        fee: "무료",
+        isFree: true,
+        note: "12/26 ~ 1/30 총 6회 · 접수 ~12/20 선착순",
+        url: "https://www.snu.ac.kr/snunow/events?bbsidx=179330&md=v"
+      },
+      {
+        id: "bt-20270105-jeonghoseung",
+        title: "1월 정호승 시인과의 만남",
+        author: "정호승 시인",
+        book: "정호승 시 세계와 삶에 대한 월례 강연",
+        genre: "시",
+        region: "경기·지방",
+        source: "문학관",
+        place: "대구 수성구 정호승문학관",
+        date: "2027-01-05",
+        time: "14:00",
+        fee: "무료",
+        isFree: true,
+        note: "신청 페이지는 개최 1주일 전(12/29경) 오픈",
+        url: "https://jeonghoseung.sscf.or.kr/~jhslit/pages/index.htm?intro_ck=1"
+      },
+      {
+        id: "bt-20270116-paju",
+        title: "강혜숙 작가와의 만남 <저승 차차차>",
+        author: "강혜숙 작가",
+        book: "『저승 차차차』 (옛이야기·보드게임 만들기)",
+        genre: "소설",
+        region: "경기·지방",
+        source: "도서관",
+        place: "파주 조리도서관 3층 문화강연실",
+        date: "2027-01-16",
+        time: "15:00 ~ 16:30",
+        fee: "무료",
+        isFree: true,
+        note: "예비 초등 2~3학년 15명 · 접수 2027.1.5 ~ 1.14",
+        url: "https://lib.paju.go.kr/jrlib/lectureDetail.do?lectureIdx=58466"
+      },
+      {
+        id: "bt-20270119-haha",
+        title: "독서연수 <하하 책수업 2027> 정진호·최영희 작가",
+        author: "정진호 작가 · 최영희 작가 외",
+        book: "그림책의 점·선·면 / 설화로 읽는 성장담",
+        genre: "비평·인문",
+        region: "서울",
+        source: "출판·기관",
+        place: "서울 마포구 상암 한솔교육 대교육장 (영상병행)",
+        date: "2027-01-19",
+        time: "13:00 ~ 17:00 (1/19~20)",
+        fee: "20,000원",
+        isFree: false,
+        note: "도서 2권 증정 · 1/28~31 온라인 녹화 시청 가능",
+        url: "http://slj.co.kr/bbs/board.php?bo_table=notice&page=4&wr_id=728"
+      },
+      {
+        id: "bt-20270122-text",
+        title: "2027 논픽션 북페어 <디스이즈텍스트>",
+        author: "인문·사회·예술 독립·중소출판사",
+        book: "책과 텍스트·대화카드에 집중하는 북페어",
+        genre: "비평·인문",
+        region: "서울",
+        source: "북페어",
+        place: "서울 중구 서소문로 알라딘빌딩 1층",
+        date: "2027-01-22",
+        time: "1/22(금) ~ 1/24(일)",
+        fee: "회차 입장",
+        isFree: false,
+        note: "시간별 입장제 · 알라딘 온라인 기획전 연계",
+        url: "https://chatbetemedia.com/article/1607/"
+      },
+      {
+        id: "bt-20261215-leesuyeon-blog",
+        title: "이수연 작가 『사랑하는 피노키오』 출간 기념 북토크",
+        author: "이수연 작가",
+        book: "『사랑하는 피노키오』",
+        genre: "소설",
+        region: "서울",
+        source: "네이버블로그",
+        place: "신촌 한겨레교육센터",
+        date: "2026-12-15",
+        time: "시간 공지 확인",
+        fee: "20,000원",
+        isFree: false,
+        note: "네이버블로그 안내 · 한겨레교육 KIDSBOOK",
+        url: "https://m.blog.naver.com/cjstlsdo/224361816880"
+      },
+      {
+        id: "bt-20261211-choiina-sns",
+        title: "최인아책방 12월 무료 북토크 · 성종상 교수",
+        author: "성종상 교수 (최인아 대표 사회)",
+        book: "『100년 만에 걷는 한국 정원』",
+        genre: "비평·인문",
+        region: "서울",
+        source: "인스타·SNS",
+        place: "강남구 최인아책방 (선릉로 521 4층)",
+        date: "2026-12-11",
+        time: "19:00",
+        fee: "무료",
+        isFree: true,
+        note: "책방 공식 인스타그램(@choiinabooks) 신청 안내",
+        url: "https://www.lak.co.kr/news/boardview.php?id=24449"
+      },
+      {
+        id: "bt-20261216-singil",
+        title: "신길도서관 '12월의 초대장' · 오하림 × 한상균 북토크",
+        author: "오하림 · 한상균 카피라이터",
+        book: "좋아하면, 무적이 된다 (대담형 북토크)",
+        genre: "에세이",
+        region: "서울",
+        source: "도서관",
+        place: "영등포구 신길도서관 책마루",
+        date: "2026-12-16",
+        time: "19:30 ~ 21:00",
+        fee: "무료",
+        isFree: true,
+        note: "선착순 40명 · 영등포구립도서관 신청",
+        url: "https://tamtamnewsletter.com/a/2026-11-27/yeongdeungpo/yeongdeungpo-sinillib"
+      },
+      {
+        id: "bt-20261219-songpa",
+        title: "송파글마루도서관 『만화로 읽는 고대 이집트 신화』 북토크",
+        author: "강주현 작가 · 박소정 작가",
+        book: "『고대 이집트 신화: 창조의 시작』",
+        genre: "비평·인문",
+        region: "서울",
+        source: "도서관",
+        place: "송파글마루도서관 지하 1층 숲속극장",
+        date: "2026-12-19",
+        time: "14:00 ~ 15:30",
+        fee: "무료",
+        isFree: true,
+        note: "초등학생 이상 80명 · 접수 12/5 ~ 12/17",
+        url: "https://hrbook.co.kr/songpa-geulmaru-egypt-myth-booktalk-2026/"
+      },
+      {
+        id: "bt-20261215-taiwan-blog",
+        title: "숨은그림책방 <함께 읽기 · 대만 그림책 탐구>",
+        author: "숨은그림책방 진행",
+        book: "류쉬궁 · 지미리아오 · 린샤오베이 작품 함께 읽기",
+        genre: "에세이",
+        region: "서울",
+        source: "네이버블로그",
+        place: "서울 숨은그림책방",
+        date: "2026-12-15",
+        time: "12/1 ~ 12/15 회차 운영",
+        fee: "회당 35,000원",
+        isFree: false,
+        note: "네이버블로그 북토크·강연 모음",
+        url: "https://m.blog.naver.com/cjstlsdo/224361816880"
+      },
+      {
+        id: "bt-20261218-woori-blog",
+        title: "우리역사문화도서관 기초 한문 강독 [사자소학]",
+        author: "우리역사문화도서관",
+        book: "생활의 지혜, 기초 한문 강독",
+        genre: "비평·인문",
+        region: "서울",
+        source: "네이버블로그",
+        place: "강동구 우리역사문화도서관 강의실",
+        date: "2026-12-18",
+        time: "매주 금 15:30 ~ 17:30 (~12/18)",
+        fee: "무료",
+        isFree: true,
+        note: "네이버블로그 서울 문화행사 안내",
+        url: "https://m.blog.naver.com/yamyam_rabbit/224427618381"
+      },
+      {
+        id: "bt-20261224-seogang-blog",
+        title: "마포구립서강도서관 독서토론회 [2026년 목, 수다]",
+        author: "마포구립서강도서관",
+        book: "함께 읽고 이야기 나누는 정기 독서토론회",
+        genre: "비평·인문",
+        region: "서울",
+        source: "네이버블로그",
+        place: "마포구립서강도서관 3층 Book C",
+        date: "2026-12-24",
+        time: "운영시간 내 (~12/24)",
+        fee: "무료",
+        isFree: true,
+        note: "네이버블로그 서울 문화행사 안내",
+        url: "https://m.blog.naver.com/yamyam_rabbit/224427618381"
+      },
+      {
+        id: "bt-20270106-yangpyeong-blog",
+        title: "어른의 그림책 진로에세이 쓰기 북토크·모임",
+        author: "한국그림책셀프카운슬링협회",
+        book: "그림책으로 나를 돌아보고 에세이 쓰기 (대면+비대면)",
+        genre: "에세이",
+        region: "경기·지방",
+        source: "네이버블로그",
+        place: "양평 책방할머니 / 온라인 병행",
+        date: "2027-01-06",
+        time: "1/6 ~ 1/13",
+        fee: "유료 과정",
+        isFree: false,
+        note: "네이버블로그 강연·모임 안내",
+        url: "https://m.blog.naver.com/cjstlsdo/224361816880"
+      },
+      {
+        id: "bt-20261209-kyobo-cho",
+        title: "교보문고 보라토크 - '조승우' 편",
+        author: "조승우 (저자 · 한약학자)",
+        book: "교보문고 보라강연 · 저자와 직접 소통하는 북토크",
+        genre: "에세이",
+        region: "서울",
+        source: "서점",
+        place: "광화문 교보빌딩 23층 대산홀",
+        date: "2026-12-09",
+        time: "19:40 ~ 21:10",
+        fee: "무료",
+        isFree: true,
+        note: "교보문고 보라토크 · 발표 12/7(월)",
+        url: "https://store.kyobobook.co.kr/culture/bora-show/880"
+      },
+      {
+        id: "bt-20261212-aladin-sf",
+        title: "알라딘 <시스터펑크 유니언> 민지형 × 서윤빈 × 심완선 북토크",
+        author: "민지형 · 서윤빈 소설가 (심완선 평론가 사회)",
+        book: "『시스터펑크 유니언─한일 SF 앤솔러지』",
+        genre: "소설",
+        region: "서울",
+        source: "서점",
+        place: "서울 중구 알라딘빌딩 1층",
+        date: "2026-12-12",
+        time: "14:00",
+        fee: "5,000원",
+        isFree: false,
+        note: "알라딘 북토크 · 정원 50명 · 북토크 후 사인회",
+        url: "https://www.aladin.co.kr/events/wevent.aspx?EventId=318280"
+      },
+      {
+        id: "bt-20261212-yes24-guui",
+        title: "예스24 [읽는 사이] 우리 시대의 혼자들에게 건네는 질문",
+        author: "예스24 클래스24",
+        book: "독립과 고립 사이, 우리 시대의 새로운 고민 나누기",
+        genre: "비평·인문",
+        region: "서울",
+        source: "서점",
+        place: "예스24 구의점",
+        date: "2026-12-12",
+        time: "16:00",
+        fee: "5,000원",
+        isFree: false,
+        note: "예스24 클래스24 · 응모 ~12/10",
+        url: "https://m.yes24.com/Class"
+      },
+      {
+        id: "bt-20261214-kyobo-ban",
+        title: "교보문고 보라토크 - '반휘은' 편",
+        author: "반휘은 (저술가 · 디지털 인문학자)",
+        book: "AI 시대의 인간관계와 대화 · 문학과 일상의 감정",
+        genre: "에세이",
+        region: "서울",
+        source: "서점",
+        place: "광화문 교보빌딩 23층 대산홀",
+        date: "2026-12-14",
+        time: "19:30 ~ 21:00",
+        fee: "무료",
+        isFree: true,
+        note: "교보문고 보라토크 · 발표 12/11(금)",
+        url: "https://store.kyobobook.co.kr/culture/bora-show/884"
+      },
+      {
+        id: "bt-20261215-aladin-indie",
+        title: "알라딘 <우리 계속 책 만들자> 1인 출판 대담회",
+        author: "김수현 · 김선영 · 박지혜 외 1인 출판인",
+        book: "『우리 계속 책 만들자』 출간 기념 대담회",
+        genre: "에세이",
+        region: "서울",
+        source: "서점",
+        place: "서울 마포구 카페핀드",
+        date: "2026-12-15",
+        time: "19:30",
+        fee: "10,000원",
+        isFree: false,
+        note: "알라딘 북토크 티켓 예매",
+        url: "https://www.aladin.co.kr/shop/common/wseriesitem.aspx?SRID=1183055"
+      },
+      {
+        id: "bt-20261215-yes24-mokdong",
+        title: "예스24 『파도를 타는 사람』 김훈종 저자 북토크",
+        author: "김훈종 저자",
+        book: "『파도를 타는 사람』 (동양철학 에세이)",
+        genre: "에세이",
+        region: "서울",
+        source: "서점",
+        place: "예스24 목동점",
+        date: "2026-12-15",
+        time: "19:30",
+        fee: "무료",
+        isFree: true,
+        note: "예스24 캘린더 · 응모 ~12/13, 발표 12/14",
+        url: "https://m.yes24.com/yescalendar"
+      },
+      {
+        id: "bt-20261217-aladin-heo",
+        title: "알라딘 <환자가 눈앞에 있었음> 허윤정 북토크",
+        author: "허윤정 (외상외과 교수 · 작가)",
+        book: "『환자가 눈앞에 있었음』",
+        genre: "에세이",
+        region: "서울",
+        source: "서점",
+        place: "서울 중구 알라딘빌딩 1층",
+        date: "2026-12-17",
+        time: "19:00",
+        fee: "5,000원",
+        isFree: false,
+        note: "알라딘 북토크 · 정원 50명 · 신청 ~12/14",
+        url: "https://www.aladin.co.kr/events/wevent.aspx?EventId=318700"
+      },
+      {
+        id: "bt-20261219-yes24-leejieun",
+        title: "예스24 『겨울 선물의 전설』 이지은 작가 북콘서트&사인회",
+        author: "이지은 작가",
+        book: "『겨울 선물의 전설』",
+        genre: "소설",
+        region: "서울",
+        source: "서점",
+        place: "서울 종로구 노무현시민센터 다목적홀 가치하다",
+        date: "2026-12-19",
+        time: "공지 확인",
+        fee: "19,000원",
+        isFree: false,
+        note: "예스24 클래스24 · 응모 ~12/17",
+        url: "https://m.yes24.com/Class"
+      },
+      {
+        id: "bt-20270109-yes24-jang",
+        title: "예스24 『단 한 번, 딱 한 번』 장복순 저자 북토크",
+        author: "장복순 저자",
+        book: "『단 한 번, 딱 한 번』",
+        genre: "에세이",
+        region: "서울",
+        source: "서점",
+        place: "예스24 강서NC점",
+        date: "2027-01-09",
+        time: "공지 확인",
+        fee: "무료",
+        isFree: true,
+        note: "예스24 클래스24 · 2027년 1월 일정",
+        url: "https://m.yes24.com/Class"
+      },
+      {
+        id: "bt-20270203-kimyeonsu",
+        title: "[다정한 환대] 김연수 소설가 : AI 시대, 미래의 빛을 향해",
+        author: "김연수 소설가",
+        book: "신작 『눈 내리는 삼일포』 · 기억과 시간, 타인과의 관계",
+        genre: "소설",
+        region: "경기·지방",
+        source: "대학·기관",
+        place: "인천대 제물포캠퍼스 213호 / 온라인 ZOOM",
+        date: "2027-02-03",
+        time: "19:00 ~ 21:00",
+        fee: "무료",
+        isFree: true,
+        note: "정원 80명 · 신청 2026.12.1 ~ 2027.1.27",
+        url: "https://icpg.inu.ac.kr/main/plncrs/view.do?lctr_sn=8133&search=dS9QbEhHYUZodXdYZmtnTkp0YXpkdz09"
+      },
+      {
+        id: "bt-20261211-mapo",
+        title: "조현영 작가와의 만남 『네 인생에 클래식이 있길 바래』",
+        author: "조현영 작가",
+        book: "『네 인생에 클래식이 있길 바래』 · 클래식으로 읽는 인권 이야기",
+        genre: "비평·인문",
+        region: "서울",
+        source: "도서관",
+        place: "마포중앙도서관 (서울 마포구)",
+        date: "2026-12-11",
+        time: "19:00 ~ 21:00",
+        fee: "무료",
+        isFree: true,
+        note: "서울형 작가힙톡 · 도서관 홈페이지 선착순",
+        url: "https://seoulzine.com/14862"
+      },
+      {
+        id: "bt-20261215-baedari",
+        title: "이희영 작가와의 만남 『이벤트』",
+        author: "이희영 작가 (『페인트』 저자)",
+        book: "『이벤트』 · 독서동아리 성과 발표 및 작가와의 대화·사인회",
+        genre: "소설",
+        region: "경기·지방",
+        source: "도서관",
+        place: "배다리도서관 시청각실 (경기 평택시)",
+        date: "2026-12-15",
+        time: "19:00",
+        fee: "무료",
+        isFree: true,
+        note: "평택시 배다리도서관 홈페이지·전화(031-8024-5467) 신청",
+        url: "https://ggzine.com/18038"
+      },
+      {
+        id: "bt-20261226-culturalpolitics",
+        title: "조은주 교수 『세계에 속한다는 것』 북토크",
+        author: "조은주 교수 (전북대 사회학과)",
+        book: "『세계에 속한다는 것』 · 신촌문화정치연구그룹 열린세미나",
+        genre: "비평·인문",
+        region: "서울",
+        source: "세미나·서점",
+        place: "더컬처럴 (서울 서대문구 연세로5가길 21 4층)",
+        date: "2026-12-26",
+        time: "15:00",
+        fee: "만24세 이하 무료 / 만25세 이상 10,000원",
+        isFree: false,
+        note: "신촌문화정치연구그룹 회원 5,000원 · 사전 링크 신청",
+        url: "https://www.culturalpolitics.kr/post/%EC%84%B8%EA%B3%84%EC%97%90-%EC%86%8D%ED%95%9C%EB%8B%A4%EB%8A%94-%EA%B2%83-%EB%B6%81%ED%86%A0%ED%81%AC-%EA%B0%9C%EC%B5%9C"
+      },
+      {
+        id: "bt-20261212-asan-baek",
+        title: "백수린 작가 초청 강연 <책 속 문장 너머 작가를 만나다>",
+        author: "백수린 소설가·번역가",
+        book: "『봄밤의 모든 것』 · 『여름의 빌라』",
+        genre: "소설",
+        region: "경기·지방",
+        source: "도서관",
+        place: "아산시 탕정온샘도서관 (충남 아산)",
+        date: "2026-12-12",
+        time: "14:00",
+        fee: "무료",
+        isFree: true,
+        note: "아산시립도서관 회원·아산시민 누리집 또는 전화 신청",
+        url: "https://www.dstoday.co.kr/html/view.html?idx=705819"
+      },
+      {
+        id: "bt-20261212-osan-jeong",
+        title: "정문정 작가와의 만남 <다정하고 단단한 어른들의 소통법>",
+        author: "정문정 작가",
+        book: "『다정하고 단단한 어른들의 소통법』",
+        genre: "에세이",
+        region: "경기·지방",
+        source: "도서관",
+        place: "오산 중앙도서관 (경기 오산시 운암로 85)",
+        date: "2026-12-12",
+        time: "14:00",
+        fee: "무료",
+        isFree: true,
+        note: "오산시 중앙도서관 누리집 안내 확인",
+        url: "https://www.osanlibrary.go.kr/jungang/bbs/20001/bbsPostDetail.do?postIdx=552785"
+      },
+      {
+        id: "bt-20261212-sontaeksu-x",
+        title: "손택수 시인 『저승도 섬인 것처럼』 북토크",
+        author: "손택수 시인",
+        book: "『저승도 섬인 것처럼』 (난다, 2026)",
+        genre: "시",
+        region: "경기·지방",
+        source: "SNS·X",
+        place: "물결서사",
+        date: "2026-12-12",
+        time: "17:00 ~ 18:30",
+        fee: "15,000원",
+        isFree: false,
+        note: "네이버 폼 신청 · 손택수 시인 크리스마스 선물 증정",
+        url: "https://x.com/mull296/status/2129554766258897336"
+      },
+      {
+        id: "bt-20261212-gangjin-moon",
+        title: "문경민 작가와 함께하는 제2회 <생생낭독극장>",
+        author: "문경민 소설가",
+        book: "청소년소설 북토크 및 즉석 낭독",
+        genre: "소설",
+        region: "경기·지방",
+        source: "도서관",
+        place: "강진군도서관 어린이도서관 2층 다목적강당",
+        date: "2026-12-12",
+        time: "10:00",
+        fee: "무료",
+        isFree: true,
+        note: "12월 10일까지 네이버폼 또는 전화(061-430-3832) 신청",
+        url: "https://newsgj.kr/View.aspx?No=4344228"
+      },
+      {
+        id: "bt-20261215-jominjin-x",
+        title: "조민진 작가 『그림 같은 말』 북토크 (정여울 진행)",
+        author: "조민진 작가 · 정여울 작가(진행)",
+        book: "『그림 같은 말』",
+        genre: "에세이",
+        region: "서울",
+        source: "SNS·X",
+        place: "언제라도 여행 (서울 마포구 잔다리로 65 2층)",
+        date: "2026-12-15",
+        time: "19:30",
+        fee: "도서 포함 신청",
+        isFree: false,
+        note: "알라딘 상품 페이지에서 신청",
+        url: "https://www.aladin.co.kr/shop/wproduct.aspx?start=short&ItemId=407953056"
+      },
+      {
+        id: "bt-20261218-kimyunhee-x",
+        title: "김윤희 작가 『오늘도 찾았다, 김윤희』 북토크",
+        author: "김윤희 작가 (이지현 아나운서 사회)",
+        book: "『오늘도 찾았다, 김윤희』",
+        genre: "에세이",
+        region: "서울",
+        source: "알라딘",
+        place: "알라딘커뮤니케이션 본사 1층 (서울 중구)",
+        date: "2026-12-18",
+        time: "19:30",
+        fee: "10,000원",
+        isFree: false,
+        note: "선착순 50명 · 알라딘 이벤트 페이지 신청",
+        url: "https://www.aladin.co.kr/events/wevent.aspx?EventId=319266"
+      },
+      {
+        id: "bt-20261209-suncheon-jeong",
+        title: "신청사 개청기념 특별 북토크 「오연호 × 정지아」",
+        author: "정지아 작가 · 오연호 대표",
+        book: "『아버지의 해방일지』 등",
+        genre: "소설",
+        region: "경기·지방",
+        source: "SNS·X",
+        place: "순천시청 로비 북카페 (전남 순천)",
+        date: "2026-12-09",
+        time: "16:00",
+        fee: "무료",
+        isFree: true,
+        note: "온라인 신청 · 순천시 공식 스레드 안내",
+        url: "https://www.threads.com/@suncheonsi"
+      },
+      {
+        id: "bt-20261212-anseong-lee",
+        title: "이병률 시인 문학 특강 「2026 문학산책, 문학을 말하다」",
+        author: "이병률 시인",
+        book: "『끌림』 · 『바람이 분다 당신이 좋다』",
+        genre: "시",
+        region: "경기·지방",
+        source: "도서관",
+        place: "박두진문학관 다목적실 (경기 안성)",
+        date: "2026-12-12",
+        time: "14:00",
+        fee: "무료",
+        isFree: true,
+        note: "시민 40명 선착순 · 안성 배움e 신청",
+        url: "https://www.siminilbo.co.kr/news/newsview.php?ncode=1160277286157351"
+      },
+      {
+        id: "bt-20261220-seogwipo-book",
+        title: "2027 서귀포시민의책 작가와의 만남 (안오일·김진철)",
+        author: "안오일 작가 · 김진철 작가",
+        book: "『기억 공장』 · 『청소년을 위한 제주 기담』",
+        genre: "문학",
+        region: "경기·지방",
+        source: "도서관",
+        place: "서귀포시 중앙도서관 4층 (제주 서귀포)",
+        date: "2026-12-20",
+        time: "14:00",
+        fee: "무료",
+        isFree: true,
+        note: "12/9 10:00부터 제주 공공도서관 누리집 선착순 접수",
+        url: "https://newsdacom.com/news/view/1065586248480199"
+      },
+      {
+        id: "bt-20261209-seoullib-kang",
+        title: "서울도서관 「토닥토닥 북콘서트」 강원석 시인 초청",
+        author: "강원석 시인 (이예랑 가야금 연주)",
+        book: "시 「비상」 등",
+        genre: "시",
+        region: "서울",
+        source: "도서관",
+        place: "서울도서관 생각마루 (서울 중구)",
+        date: "2026-12-09",
+        time: "19:00",
+        fee: "무료",
+        isFree: true,
+        note: "18:30 사인회 · 서울도서관 누리집(lib.seoul.go.kr) 신청",
+        url: "https://www.yna.co.kr/view/AKR20261207146800004"
+      },
+      {
+        id: "bt-20261210-seoulbook-poet",
+        title: "서울책보고 크로스 북토크 「시인의 사전」 (김소연·이소호)",
+        author: "김소연 시인 · 이소호 시인",
+        book: "『마음사전』 · 『젠지 사전』",
+        genre: "시",
+        region: "서울",
+        source: "서점",
+        place: "서울책보고 (서울 송파구)",
+        date: "2026-12-10",
+        time: "확인 필요",
+        fee: "무료",
+        isFree: true,
+        note: "서울책보고 '겨울밤 책방' × 마음산책 북토크",
+        url: "https://editorialtimes.co.kr/news/2944/"
+      },
+      {
+        id: "bt-20261215-yes24-dune",
+        title: "예스24 「페이지&스테이지 Vol.4」 (『듄』 원작 북토크)",
+        author: "조아란 민음사 마케팅부장 · 댄서 가비",
+        book: "『듄』 (프랭크 허버트)",
+        genre: "소설",
+        region: "서울",
+        source: "예스24",
+        place: "CGV 영등포타임스퀘어 (서울 영등포구)",
+        date: "2026-12-15",
+        time: "20:00",
+        fee: "유료 (예매)",
+        isFree: false,
+        note: "330명 규모 · 12/10 선예매 · 12/11 일반 예매",
+        url: "https://www.ddaily.co.kr/page/view/2026120714412083103"
+      },
+      {
+        id: "bt-20261218-seoulbook-achimdal",
+        title: "서울책보고 「모여보고 with 아침달 – 겨울밤 독서회」",
+        author: "출판사 아침달",
+        book: "아침달 큐레이션 시집·문학",
+        genre: "시",
+        region: "서울",
+        source: "서점",
+        place: "서울책보고 라운지 (서울 송파구)",
+        date: "2026-12-18",
+        time: "18:00",
+        fee: "무료",
+        isFree: true,
+        note: "18:00~21:00 · 시민 누구나 무료 참여",
+        url: "https://editorialtimes.co.kr/news/2944/"
+      },
+      {
+        id: "bt-20261219-aladin-kimgeumhee",
+        title: "김금희 × 오은 북토크 (『춤을 추며, 말없이』 출간 기념)",
+        author: "김금희 작가 · 오은 시인",
+        book: "『춤을 추며, 말없이』",
+        genre: "소설",
+        region: "서울",
+        source: "알라딘",
+        place: "청년문화공간JU 니콜라오홀 (서울 마포구)",
+        date: "2026-12-19",
+        time: "15:30",
+        fee: "유료 (예매)",
+        isFree: false,
+        isNew: true,
+        note: "친필 사인본 출간 기념 · 알라딘 이벤트 신청",
+        url: "https://www.aladin.co.kr/events/wevent.aspx?EventId=319372"
+      },
+      {
+        id: "bt-20261212-eoullim-kimsoyoung",
+        title: "2026 어울림 문화예술 북토크 (김소영 작가)",
+        author: "김소영 작가 (고정원 도서관장 사회)",
+        book: "『어떤 어른』",
+        genre: "에세이",
+        region: "서울",
+        source: "도서관",
+        place: "서울시 어울림플라자 공연장",
+        date: "2026-12-12",
+        time: "14:00",
+        fee: "무료",
+        isFree: true,
+        isNew: true,
+        note: "서울시 어울림플라자 홈페이지 신청",
+        url: "https://seouleoullim.or.kr/site/course/list?t=CH"
+      },
+      {
+        id: "bt-20261209-yeoldudal-song",
+        title: "열두달책방 『우리의 노래가』 북토크 (서혜림·박열음)",
+        author: "서혜림 작가 · 박열음 작가",
+        book: "『우리의 노래가』",
+        genre: "에세이",
+        region: "서울",
+        source: "SNS",
+        place: "열두달책방",
+        date: "2026-12-09",
+        time: "19:30",
+        fee: "20,000원",
+        isFree: false,
+        isNew: true,
+        note: "노회찬재단 구술생애사팀 · 초승달회원 10% 할인",
+        url: "https://x.com/hcroh6411/status/2130142830287073309"
+      },
+      {
+        id: "bt-20261212-yes24-daegu-son",
+        title: "『마음의 주인은 언제나 나야』 손원우 저자 북토크",
+        author: "손원우 작가",
+        book: "『마음의 주인은 언제나 나야』",
+        genre: "에세이",
+        region: "경기·지방",
+        source: "예스24",
+        place: "예스24 대구 반월당점",
+        date: "2026-12-12",
+        time: "13:00",
+        fee: "5,000원",
+        isFree: false,
+        isNew: true,
+        note: "~12/10(목)까지 신청",
+        url: "https://www.yes24.com/product/goods/202747181"
+      },
+      {
+        id: "bt-20261212-yes24-busan-kim",
+        title: "『빵충 사육 준수 사항』 김혜영 저자 북토크",
+        author: "김혜영 작가 · 강현지 PD",
+        book: "『빵충 사육 준수 사항』",
+        genre: "소설",
+        region: "경기·지방",
+        source: "예스24",
+        place: "예스24 부산 수영점 F1963",
+        date: "2026-12-12",
+        time: "14:00",
+        fee: "5,000원",
+        isFree: false,
+        isNew: true,
+        note: "~12/10(목)까지 신청",
+        url: "https://www.yes24.com/product/goods/202748323"
+      }
+    ];
+
+    let state = {
+      query: "",
+      month: "all",
+      genre: "all",
+      region: "all",
+      onlyFree: false,
+      onlyNew: false,
+      onlySns: false,
+      onlyBlog: false,
+      onlyFav: false
+    };
+
+    // 찜 상태는 방문자 브라우저에만 저장합니다. (localStorage 가 막힌 인앱 브라우저는 메모리로 대체)
+    const store = (() => {
+      try {
+        const probe = "__booktalk_probe__";
+        window.localStorage.setItem(probe, "1");
+        window.localStorage.removeItem(probe);
+        return window.localStorage;
+      } catch (e) {
+        const mem = Object.create(null);
+        return {
+          getItem: k => (k in mem ? mem[k] : null),
+          setItem: (k, v) => { mem[k] = String(v); },
+          removeItem: k => { delete mem[k]; }
+        };
+      }
+    })();
+
+    function favKey(id) {
+      return "booktalk_fav_" + id;
+    }
+
+    function isFav(id) {
+      return store.getItem(favKey(id)) === "1";
+    }
+
+    function toggleFav(id) {
+      if (isFav(id)) {
+        store.removeItem(favKey(id));
+      } else {
+        store.setItem(favKey(id), "1");
+      }
+      render();
+    }
+
+    function updateFavCount() {
+      const count = BOOKTALKS.filter(b => isFav(b.id)).length;
+      document.getElementById("favCount").textContent = String(count);
+    }
+
+    function getDDayLabel(dateStr) {
+      const today = new Date(TODAY_STR + "T00:00:00");
+      const target = new Date(dateStr + "T00:00:00");
+      const diff = Math.round((target - today) / (1000 * 60 * 60 * 24));
+      if (diff === 0) return "D-DAY";
+      if (diff > 0) return "D-" + diff;
+      return "종료";
+    }
+
+    function formatDateKorean(dateStr) {
+      const d = new Date(dateStr + "T00:00:00");
+      const days = ["일", "월", "화", "수", "목", "금", "토"];
+      const m = d.getMonth() + 1;
+      const day = d.getDate();
+      return `${m}/${day}(${days[d.getDay()]})`;
+    }
+
+    function render() {
+      updateFavCount();
+
+      const q = state.query.trim().toLowerCase();
+      const filtered = BOOKTALKS.filter(item => {
+        if (state.month !== "all" && !item.date.startsWith(state.month)) return false;
+        if (state.genre !== "all" && item.genre !== state.genre) return false;
+        if (state.region !== "all" && item.region !== state.region) return false;
+        if (state.onlyFree && !item.isFree) return false;
+        if (state.onlyNew && !item.isNew) return false;
+        if (state.onlySns && item.source !== "SNS·X" && item.source !== "인스타·SNS") return false;
+        if (state.onlyBlog && item.source !== "네이버블로그") return false;
+        if (state.onlyFav && !isFav(item.id)) return false;
+        if (q) {
+          const hay = [item.title, item.author, item.book, item.place, item.genre, item.note].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0) || a.date.localeCompare(b.date));
+
+      document.getElementById("resultCount").textContent =
+        filtered.length === BOOKTALKS.length
+          ? `총 ${filtered.length}개의 문학 북토크`
+          : `검색 결과 ${filtered.length}개 (전체 ${BOOKTALKS.length}개)`;
+
+      const container = document.getElementById("cardsContainer");
+      container.innerHTML = "";
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.innerHTML = `
+          <strong>조건에 맞는 북토크가 없어요</strong>
+          <p>검색어나 필터를 바꾸거나, 새 북토크를 더 찾아달라고 요청해 보세요.</p>
+          <button class="btn btn-primary" type="button" id="resetFilters" style="display:inline-flex; width:auto; padding:10px 16px;">필터 초기화</button>
+        `;
+        container.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(item => {
+        const fav = isFav(item.id);
+        const card = document.createElement("article");
+        card.className = "talk-card" + (fav ? " is-fav" : "");
+
+        const dday = getDDayLabel(item.date);
+        const dateLabel = `${formatDateKorean(item.date)} ${item.time}`;
+
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="talk-date-line">
+              <span>${dateLabel}</span>
+              <span class="badge badge-dday">${dday}</span>
+              ${item.isNew ? `<span class="badge badge-new">NEW</span>` : ""}
+              ${item.isFree ? `<span class="badge badge-free">무료</span>` : ""}
+              <span class="badge badge-genre">${item.genre}</span>
+            </div>
+            <button class="fav-btn ${fav ? "active" : ""}" type="button" aria-label="찜하기">${fav ? "♥" : "♡"}</button>
+          </div>
+          <h2 class="talk-title"></h2>
+          <p class="talk-author"></p>
+          <div class="talk-summary">
+            <div>📍 ${item.place}</div>
+            <div style="color:var(--ink-faint); font-size:13px;">${item.fee} · ${item.note}</div>
+          </div>
+          <div class="card-actions">
+            <button class="btn info-btn" type="button">정보 확인</button>
+            <a class="btn btn-primary ask-btn" href="${item.url}" target="_blank" rel="noopener">공식 사이트 ↗</a>
+          </div>
+        `;
+
+        card.querySelector(".talk-title").textContent = item.title;
+        card.querySelector(".talk-author").textContent = `${item.author} · ${item.book}`;
+
+        card.querySelector(".fav-btn").addEventListener("click", () => toggleFav(item.id));
+        card.querySelector(".info-btn").addEventListener("click", () => openDetailModal(item));
+
+        container.appendChild(card);
+      });
+    }
+
+    function openDetailModal(item) {
+      document.getElementById("modalBadges").innerHTML = `
+        <span class="badge badge-dday">${getDDayLabel(item.date)}</span>
+        <span class="badge badge-genre">${item.genre}</span>
+        ${item.isFree ? `<span class="badge badge-free">무료</span>` : ""}
+      `;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalAuthor").textContent = item.author;
+      document.getElementById("modalBook").textContent = item.book;
+      document.getElementById("modalDate").textContent = `${formatDateKorean(item.date)} ${item.time}`;
+      document.getElementById("modalPlace").textContent = item.place;
+      document.getElementById("modalFee").textContent = item.fee;
+      document.getElementById("modalNote").textContent = item.note;
+      document.getElementById("modalUrlBox").textContent = item.url;
+      document.getElementById("modalOfficialLink").href = item.url;
+      document.getElementById("detailBackdrop").classList.add("open");
+    }
+
+    function closeDetailModal() {
+      document.getElementById("detailBackdrop").classList.remove("open");
+    }
+
+    document.getElementById("modalClose").addEventListener("click", closeDetailModal);
+    document.getElementById("detailBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "detailBackdrop") closeDetailModal();
+    });
+
+    document.getElementById("monthChips").addEventListener("click", (e) => {
+      const btn = e.target.closest(".month-tab");
+      if (!btn) return;
+      document.querySelectorAll("#monthChips .month-tab").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      state.month = btn.dataset.month;
+      render();
+    });
+
+    // Event listeners
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearSearch");
+
+    searchInput.addEventListener("input", (e) => {
+      state.query = e.target.value;
+      clearBtn.classList.toggle("visible", state.query.length > 0);
+      render();
+    });
+
+    clearBtn.addEventListener("click", () => {
+      state.query = "";
+      searchInput.value = "";
+      clearBtn.classList.remove("visible");
+      render();
+    });
+
+    document.getElementById("quickChips").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      if (btn.dataset.free) {
+        state.onlyFree = !state.onlyFree;
+        btn.classList.toggle("active", state.onlyFree);
+      } else if (btn.dataset.new) {
+        state.onlyNew = !state.onlyNew;
+        btn.classList.toggle("active", state.onlyNew);
+      } else if (btn.dataset.sns) {
+        state.onlySns = !state.onlySns;
+        btn.classList.toggle("active", state.onlySns);
+      } else if (btn.dataset.blog) {
+        state.onlyBlog = !state.onlyBlog;
+        btn.classList.toggle("active", state.onlyBlog);
+      } else if (btn.dataset.region) {
+        const nextRegion = state.region === btn.dataset.region ? "all" : btn.dataset.region;
+        document.querySelectorAll("#quickChips .chip[data-region]").forEach(c => c.classList.remove("active"));
+        if (nextRegion !== "all") btn.classList.add("active");
+        state.region = nextRegion;
+      } else if (btn.dataset.genre) {
+        const nextGenre = state.genre === btn.dataset.genre ? "all" : btn.dataset.genre;
+        document.querySelectorAll("#quickChips .chip[data-genre]").forEach(c => c.classList.remove("active"));
+        if (nextGenre !== "all") btn.classList.add("active");
+        state.genre = nextGenre;
+      }
+      render();
+    });
+
+    document.getElementById("savedToggle").addEventListener("click", (e) => {
+      state.onlyFav = !state.onlyFav;
+      e.currentTarget.classList.toggle("active", state.onlyFav);
+      render();
+    });
+
+    function resetFilters() {
+      state = { query: "", month: "all", genre: "all", region: "all", onlyFree: false, onlyNew: false, onlySns: false, onlyBlog: false, onlyFav: false };
+      searchInput.value = "";
+      clearBtn.classList.remove("visible");
+      document.querySelectorAll("#monthChips .month-tab").forEach(c => c.classList.toggle("active", c.dataset.month === "all"));
+      document.querySelectorAll("#quickChips .chip").forEach(c => c.classList.remove("active"));
+      document.getElementById("savedToggle").classList.remove("active");
+      render();
+    }
+    document.getElementById("cardsContainer").addEventListener("click", (e) => {
+      if (e.target.closest("#resetFilters")) resetFilters();
+    });
+
+    render();
+  </script>
+</body>
+</html>
