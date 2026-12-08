@@ -1,4 +1,4 @@
-# 고북고북 Go book Go Book talk
+# 고북고북 탐방 Go book Go book talk Search
 
 2026년 12월 ~ 2027년 2월, 한국문학 북토크 66건을 한 페이지에서 검색하고 찾아보는 웹페이지입니다. 로고 이미지에 맞춰 크림(#FCF0D8)·딥 포레스트(#3B533D) 팔레트와 Gowun Dodum / IBM Plex Sans KR 글꼴로 디자인했습니다.
 
