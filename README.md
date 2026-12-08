@@ -2,7 +2,7 @@
 
 2026년 12월 ~ 2027년 2월, 한국문학 북토크 66건을 한 페이지에서 검색하고 찾아보는 웹페이지입니다.
 
-- **웹페이지**: https://neogaogaigar-design.github.io/booktalk-search/
+- **웹페이지**: https://gobook-gobook.github.io/booktalk-search/
 - 작가·책 제목·도서관·서점 이름으로 검색
 - 월(12월·1월·2월), 장르, 지역, 무료, 새로 추가됨, SNS·블로그, 찜한 모임 필터
 - 각 카드의 <b>공식 사이트 ↗</b> 버튼으로 주최 측 신청 페이지를 바로 엽니다
