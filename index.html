@@ -822,10 +822,15 @@
         <span id="resultCount">고북고북 탐방이 모은 북토크 101건</span>
         <span class="refresh-link" style="color: var(--ink-faint); font-weight: 500;">2026.12.09 기준</span>
       </div>
-      <button id="savedToggle" class="saved-pill" type="button">
-        <span aria-hidden="true">♥</span>
-        <span>찜한 모임 <span id="favCount">0</span></span>
-      </button>
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <button id="sortToggle" class="saved-pill" type="button" aria-label="날짜 정렬 전환">
+          <span id="sortLabel">가까운 날순 ↑</span>
+        </button>
+        <button id="savedToggle" class="saved-pill" type="button">
+          <span aria-hidden="true">♥</span>
+          <span>찜한 모임 <span id="favCount">0</span></span>
+        </button>
+      </div>
     </div>
 
     <main id="cardsContainer" class="cards-grid"></main>
@@ -2677,6 +2682,9 @@
         const aPast = a.date < todayIso ? 1 : 0;
         const bPast = b.date < todayIso ? 1 : 0;
         if (aPast !== bPast) return aPast - bPast;
+        if (state.sortOrder === "desc") {
+          return b.date.localeCompare(a.date) || (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0);
+        }
         if (aPast === 1) return b.date.localeCompare(a.date);
         return a.date.localeCompare(b.date) || (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0);
       });
@@ -2877,6 +2885,14 @@
       render();
     });
 
+    document.getElementById("sortToggle").addEventListener("click", (e) => {
+      state.sortOrder = state.sortOrder === "asc" ? "desc" : "asc";
+      document.getElementById("sortLabel").textContent =
+        state.sortOrder === "asc" ? "가까운 날순 ↑" : "먼 날순 ↓";
+      e.currentTarget.classList.toggle("active", state.sortOrder === "desc");
+      render();
+    });
+
     document.getElementById("savedToggle").addEventListener("click", (e) => {
       state.onlyFav = !state.onlyFav;
       e.currentTarget.classList.toggle("active", state.onlyFav);
@@ -2884,7 +2900,7 @@
     });
 
     function resetFilters() {
-      state = { query: "", month: "all", genre: "all", region: "all", onlyFree: false, onlyNew: false, onlySns: false, onlyBlog: false, onlyFav: false };
+      state = { query: "", month: "all", genre: "all", region: "all", onlyFree: false, onlyNew: false, onlySns: false, onlyBlog: false, onlyFav: false, sortOrder: "asc" };
       searchInput.value = "";
       clearBtn.classList.remove("visible");
       document.querySelectorAll("#monthChips .month-tab").forEach(c => c.classList.toggle("active", c.dataset.month === "all"));
@@ -2893,6 +2909,10 @@
       if (rBtn) rBtn.textContent = "지역 ▾";
       document.querySelectorAll("#regionSubRow .chip").forEach(c => c.classList.toggle("active", c.dataset.region === "all"));
       document.getElementById("savedToggle").classList.remove("active");
+      const sBtn = document.getElementById("sortToggle");
+      if (sBtn) sBtn.classList.remove("active");
+      const sLbl = document.getElementById("sortLabel");
+      if (sLbl) sLbl.textContent = "가까운 날순 ↑";
       render();
     }
     document.getElementById("cardsContainer").addEventListener("click", (e) => {
