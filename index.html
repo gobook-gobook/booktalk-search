@@ -2667,6 +2667,7 @@
       updateFavCount();
 
       const q = state.query.trim().toLowerCase();
+      const todayIso = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
       const filtered = BOOKTALKS.filter(item => {
         if (state.month !== "all" && !item.date.startsWith(state.month)) return false;
         if (state.genre !== "all" && item.genre !== state.genre) return false;
@@ -2681,7 +2682,13 @@
           if (!hay.includes(q)) return false;
         }
         return true;
-      }).sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0) || a.date.localeCompare(b.date));
+      }).sort((a, b) => {
+        const aPast = a.date < todayIso ? 1 : 0;
+        const bPast = b.date < todayIso ? 1 : 0;
+        if (aPast !== bPast) return aPast - bPast;
+        if (aPast === 1) return b.date.localeCompare(a.date);
+        return a.date.localeCompare(b.date) || (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0);
+      });
 
       document.getElementById("resultCount").textContent =
         filtered.length === BOOKTALKS.length
