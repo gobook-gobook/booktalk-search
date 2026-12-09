@@ -797,7 +797,7 @@
 
     <div class="toolbar">
       <div class="status-line">
-        <span id="resultCount">고북고북 탐방이 모은 북토크 103건</span>
+        <span id="resultCount">고북고북 탐방이 모은 북토크 101건</span>
         <span class="refresh-link" style="color: var(--ink-faint); font-weight: 500;">2026.12.09 기준</span>
       </div>
       <button id="savedToggle" class="saved-pill" type="button">
@@ -835,9 +835,7 @@
         <div class="meta-row"><span class="meta-label">안내</span><span id="modalNote"></span></div>
       </div>
       <div id="modalUrlBox" class="detail-url-box"></div>
-      <div class="card-actions" style="flex-wrap:wrap;">
-        <a id="modalOfficialLink" class="btn btn-primary" href="#" target="_blank" rel="noopener">공식 사이트 열기 ↗</a>
-      </div>
+      <div id="modalActions" class="card-actions" style="flex-wrap:wrap;"></div>
     </div>
   </div>
 
@@ -921,7 +919,7 @@
         time: "19:40 ~ 21:10",
         fee: "무료",
         isFree: true,
-        note: "교보문고 보라토크 · 현장 강연",
+        note: "교보문고 보라토크 · 현장 강연 (당첨 발표 12/8)",
         url: "https://store.kyobobook.co.kr/culture/bora-show/881",
         image: "images/bt-20261210-kyobo-gongbaek.jpg",
       },
@@ -1432,23 +1430,6 @@
         image: "images/bt-20261209-guri.jpg",
       },
       {
-        id: "bt-20261210-kyobo",
-        title: "교보문고 보라토크 - '공백' 편",
-        author: "공백 (현대문학가 · 수필가)",
-        book: "유튜브 〈공백의 책단장〉 · 문학과 글쓰기",
-        genre: "에세이",
-        region: "서울",
-        source: "서점",
-        place: "광화문 교보빌딩 23층 대산홀",
-        date: "2026-12-10",
-        time: "19:40 ~ 21:10",
-        fee: "무료",
-        isFree: true,
-        note: "당첨 발표 12/8(화)",
-        url: "https://store.kyobobook.co.kr/culture/bora-show/881",
-        image: "images/bt-20261210-kyobo.jpg",
-      },
-      {
         id: "bt-20261211-yes24",
         title: "예스24 올해의 책 <읽는 사이> 북토크",
         author: "정문정 · 김혜영 · 손원우 등",
@@ -1577,8 +1558,12 @@
         time: "19:30",
         fee: "알라딘 확인",
         isFree: false,
-        note: "X(@aladinbook) · 알라딘 이벤트 페이지 접수",
+        note: "X(@aladinbook) · 이벤트 페이지 및 도서 상품 페이지에서 접수 가능",
         url: "https://www.aladin.co.kr/events/wevent.aspx?EventId=318699",
+        links: [
+          { label: "알라딘 이벤트", url: "https://www.aladin.co.kr/events/wevent.aspx?EventId=318699" },
+          { label: "알라딘 도서·신청", url: "https://www.aladin.co.kr/shop/wproduct.aspx?start=short&ItemId=407953056" },
+        ],
         image: "images/bt-20261215-aladin-x.jpg",
       },
       {
@@ -2269,23 +2254,6 @@
         image: "images/bt-20261212-gangjin-moon.jpg",
       },
       {
-        id: "bt-20261215-jominjin-x",
-        title: "조민진 작가 『그림 같은 말』 북토크 (정여울 진행)",
-        author: "조민진 작가 · 정여울 작가(진행)",
-        book: "『그림 같은 말』",
-        genre: "에세이",
-        region: "서울",
-        source: "SNS·X",
-        place: "언제라도 여행 (서울 마포구 잔다리로 65 2층)",
-        date: "2026-12-15",
-        time: "19:30",
-        fee: "도서 포함 신청",
-        isFree: false,
-        note: "알라딘 상품 페이지에서 신청",
-        url: "https://www.aladin.co.kr/shop/wproduct.aspx?start=short&ItemId=407953056",
-        image: "images/bt-20261215-jominjin-x.jpg",
-      },
-      {
         id: "bt-20261218-kimyunhee-x",
         title: "김윤희 작가 『오늘도 찾았다, 김윤희』 북토크",
         author: "김윤희 작가 (이지현 아나운서 사회)",
@@ -2726,6 +2694,7 @@
               ${item.isNew ? `<span class="badge badge-new">NEW</span>` : ""}
               ${item.isFree ? `<span class="badge badge-free">무료</span>` : ""}
               <span class="badge badge-genre">${item.genre}</span>
+              ${item.links && item.links.length > 1 ? `<span class="badge badge-genre">출처 ${item.links.length}곳</span>` : ""}
             </div>
             <button class="fav-btn ${fav ? "active" : ""}" type="button" aria-label="찜하기">${fav ? "♥" : "♡"}</button>
           </div>
@@ -2742,9 +2711,11 @@
               </div>
             </div>
           </div>
-          <div class="card-actions">
+          <div class="card-actions" style="flex-wrap:wrap;">
             <button class="btn info-btn" type="button">정보 확인</button>
-            <a class="btn btn-primary ask-btn" href="${item.url}" target="_blank" rel="noopener">공식 사이트 ↗</a>
+            ${(item.links && item.links.length > 0 ? item.links : [{ label: "공식 사이트", url: item.url }])
+              .map(l => `<a class="btn btn-primary ask-btn" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`)
+              .join("")}
           </div>
         `;
 
@@ -2781,8 +2752,11 @@
       document.getElementById("modalPlace").textContent = item.place;
       document.getElementById("modalFee").textContent = item.fee;
       document.getElementById("modalNote").textContent = item.note;
-      document.getElementById("modalUrlBox").textContent = item.url;
-      document.getElementById("modalOfficialLink").href = item.url;
+      const linkList = item.links && item.links.length > 0 ? item.links : [{ label: "공식 사이트 열기", url: item.url }];
+      document.getElementById("modalUrlBox").textContent = linkList.map(l => `${l.label}: ${l.url}`).join("\n");
+      document.getElementById("modalActions").innerHTML = linkList
+        .map(l => `<a class="btn btn-primary" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`)
+        .join("");
       document.getElementById("detailBackdrop").classList.add("open");
     }
 
