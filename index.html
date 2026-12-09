@@ -274,6 +274,18 @@
       display: none;
     }
 
+    .region-sub-row {
+      flex-wrap: wrap;
+      padding: 6px 8px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .region-sub-row[hidden] {
+      display: none;
+    }
+
     .chip {
       flex: 0 0 auto;
       padding: 7px 13px;
@@ -784,6 +796,16 @@
       <div class="chip-row" id="quickChips" role="group" aria-label="빠른 필터">
         <button class="chip secondary" data-free="true" type="button">무료</button>
         <button class="chip secondary" data-new="true" type="button">새로 추가됨</button>
+        <button class="chip secondary" id="regionToggleBtn" type="button" aria-expanded="false">지역 ▾</button>
+        <button class="chip" data-genre="소설" type="button">소설</button>
+        <button class="chip" data-genre="에세이" type="button">에세이</button>
+        <button class="chip" data-genre="시" type="button">시</button>
+        <button class="chip" data-genre="비평·인문" type="button">비평·인문</button>
+        <button class="chip secondary" data-sns="true" type="button">인스타·SNS</button>
+        <button class="chip secondary" data-blog="true" type="button">블로그</button>
+      </div>
+      <div class="chip-row region-sub-row" id="regionSubRow" role="group" aria-label="지역 세부 선택" hidden>
+        <button class="chip secondary active" data-region="all" type="button">전체</button>
         <button class="chip secondary" data-region="서울" type="button">서울</button>
         <button class="chip secondary" data-region="경기" type="button">경기</button>
         <button class="chip secondary" data-region="인천" type="button">인천</button>
@@ -792,12 +814,6 @@
         <button class="chip secondary" data-region="전라" type="button">전라</button>
         <button class="chip secondary" data-region="경상" type="button">경상</button>
         <button class="chip secondary" data-region="제주" type="button">제주</button>
-        <button class="chip" data-genre="소설" type="button">소설</button>
-        <button class="chip" data-genre="에세이" type="button">에세이</button>
-        <button class="chip" data-genre="시" type="button">시</button>
-        <button class="chip" data-genre="비평·인문" type="button">비평·인문</button>
-        <button class="chip secondary" data-sns="true" type="button">인스타·SNS</button>
-        <button class="chip secondary" data-blog="true" type="button">블로그</button>
       </div>
     </div>
 
@@ -2825,16 +2841,37 @@
       } else if (btn.dataset.blog) {
         state.onlyBlog = !state.onlyBlog;
         btn.classList.toggle("active", state.onlyBlog);
-      } else if (btn.dataset.region) {
-        const nextRegion = state.region === btn.dataset.region ? "all" : btn.dataset.region;
-        document.querySelectorAll("#quickChips .chip[data-region]").forEach(c => c.classList.remove("active"));
-        if (nextRegion !== "all") btn.classList.add("active");
-        state.region = nextRegion;
+      } else if (btn.id === "regionToggleBtn") {
+        const subRow = document.getElementById("regionSubRow");
+        const isOpen = !subRow.hidden;
+        subRow.hidden = isOpen;
+        btn.setAttribute("aria-expanded", String(!isOpen));
+        return;
       } else if (btn.dataset.genre) {
         const nextGenre = state.genre === btn.dataset.genre ? "all" : btn.dataset.genre;
         document.querySelectorAll("#quickChips .chip[data-genre]").forEach(c => c.classList.remove("active"));
         if (nextGenre !== "all") btn.classList.add("active");
         state.genre = nextGenre;
+      }
+      render();
+    });
+
+    document.getElementById("regionSubRow").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip[data-region]");
+      if (!btn) return;
+      const picked = btn.dataset.region;
+      const nextRegion = (picked === "all" || state.region === picked) ? "all" : picked;
+      state.region = nextRegion;
+      document.querySelectorAll("#regionSubRow .chip").forEach(c => {
+        c.classList.toggle("active", c.dataset.region === nextRegion);
+      });
+      const rBtn = document.getElementById("regionToggleBtn");
+      if (nextRegion === "all") {
+        rBtn.textContent = "지역 ▾";
+        rBtn.classList.remove("active");
+      } else {
+        rBtn.textContent = `지역: ${nextRegion} ▾`;
+        rBtn.classList.add("active");
       }
       render();
     });
@@ -2851,6 +2888,9 @@
       clearBtn.classList.remove("visible");
       document.querySelectorAll("#monthChips .month-tab").forEach(c => c.classList.toggle("active", c.dataset.month === "all"));
       document.querySelectorAll("#quickChips .chip").forEach(c => c.classList.remove("active"));
+      const rBtn = document.getElementById("regionToggleBtn");
+      if (rBtn) rBtn.textContent = "지역 ▾";
+      document.querySelectorAll("#regionSubRow .chip").forEach(c => c.classList.toggle("active", c.dataset.region === "all"));
       document.getElementById("savedToggle").classList.remove("active");
       render();
     }
