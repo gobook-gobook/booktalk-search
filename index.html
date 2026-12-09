@@ -376,6 +376,55 @@
       position: relative;
     }
 
+    .card-main {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      min-width: 0;
+    }
+
+    .talk-thumb {
+      flex: 0 0 auto;
+      width: 64px;
+      height: 84px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: linear-gradient(150deg, var(--accent-soft), var(--sage-soft));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .talk-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .talk-thumb.ph svg {
+      width: 26px;
+      height: 26px;
+      color: var(--accent);
+      opacity: 0.7;
+    }
+
+    .talk-body {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    @media (max-width: 380px) {
+      .talk-thumb {
+        width: 56px;
+        height: 74px;
+      }
+    }
+
     .talk-card.is-fav {
       border-color: var(--accent);
     }
@@ -601,6 +650,52 @@
       gap: 12px;
     }
 
+    .detail-figure {
+      margin: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      border: 1px solid var(--border);
+    }
+
+    .detail-figure[hidden] {
+      display: none;
+    }
+
+    .detail-figure img {
+      width: 100%;
+      max-height: 46vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .img-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 15, 30, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+      cursor: zoom-out;
+    }
+
+    .img-lightbox.open {
+      display: flex;
+    }
+
+    .img-lightbox img {
+      max-width: 100%;
+      max-height: 92vh;
+      border-radius: 10px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+
     .detail-head {
       display: flex;
       justify-content: space-between;
@@ -728,6 +823,9 @@
         </div>
         <button id="modalClose" class="detail-close" type="button" aria-label="닫기">×</button>
       </div>
+      <figure id="modalFigure" class="detail-figure" hidden>
+        <img id="modalImage" alt="" />
+      </figure>
       <p id="modalAuthor" class="talk-author"></p>
       <p id="modalBook" class="talk-desc"></p>
       <div class="meta-list">
@@ -741,6 +839,10 @@
         <a id="modalOfficialLink" class="btn btn-primary" href="#" target="_blank" rel="noopener">공식 사이트 열기 ↗</a>
       </div>
     </div>
+  </div>
+
+  <div id="imgLightbox" class="img-lightbox" role="dialog" aria-label="이미지 크게 보기">
+    <img id="imgLightboxImg" alt="" />
   </div>
 
   <script>
@@ -767,7 +869,8 @@
         isFree: true,
         isNew: true,
         note: "8년의 돌봄이 시가 되다 · 문의 010-3638-6381",
-        url: "https://www.sunchon123.com/category.php?slug=culture"
+        url: "https://www.sunchon123.com/category.php?slug=culture",
+        image: "images/bt-20261209-suncheon-jeonheesik.jpg",
       },
       {
         id: "bt-20261215-pyeongtaek-jeonghyeonwoo",
@@ -784,7 +887,8 @@
         isFree: true,
         isNew: true,
         note: "청소년 이상 시민 60명 · 강연·질의응답·사인회 (12/16 시 창작 교실 별도)",
-        url: "https://www.segyelocalnews.com/article/1065583846274564"
+        url: "https://www.segyelocalnews.com/article/1065583846274564",
+        image: "images/bt-20261215-pyeongtaek-jeonghyeonwoo.jpg",
       },
       {
         id: "bt-20261217-goyang-kimhwajin",
@@ -801,7 +905,8 @@
         isFree: true,
         isNew: true,
         note: "고양시민 30명 · 고양시도서관센터 누리집 신청",
-        url: "https://thesejong.tv/html/view.html?idx=1059828"
+        url: "https://thesejong.tv/html/view.html?idx=1059828",
+        image: "images/bt-20261217-goyang-kimhwajin.jpg",
       },
       {
         id: "bt-20261213-incheon-jeongjia",
@@ -817,7 +922,8 @@
         fee: "무료",
         isFree: true,
         note: "청라호수도서관 저자 특강 · 성인 50명 · 문의 032-563-8044",
-        url: "https://eventnews.co.kr/events/35370"
+        url: "https://eventnews.co.kr/events/35370",
+        image: "images/bt-20261213-incheon-jeongjia.jpg",
       },
       {
         id: "bt-20261210-jeju-kimjiwon",
@@ -833,7 +939,8 @@
         fee: "무료",
         isFree: true,
         note: "제주 한라도서관 '책이 머물고 생각이 자라는 겨울, 책방에서 만나요' · 15~20명 · 제주 공공도서관 누리집 신청",
-        url: "https://www.jeju.go.kr/lib/index.htm"
+        url: "https://www.jeju.go.kr/lib/index.htm",
+        image: "images/bt-20261210-jeju-kimjiwon.jpg",
       },
       {
         id: "bt-20261216-jeju-heejeong",
@@ -849,7 +956,8 @@
         fee: "무료",
         isFree: true,
         note: "제주 한라도서관 동네책방 겨울 북토크 · 죽음·애도·돌봄과 존엄 이야기 · 15~20명",
-        url: "https://www.jeju.go.kr/lib/index.htm"
+        url: "https://www.jeju.go.kr/lib/index.htm",
+        image: "images/bt-20261216-jeju-heejeong.jpg",
       },
       {
         id: "bt-20261219-jeju-kimsungra",
@@ -865,7 +973,8 @@
         fee: "무료",
         isFree: true,
         note: "제주 한라도서관 동네책방 겨울 북토크 · 제주의 계절과 사람, 그림책 창작 과정 · 15~20명",
-        url: "https://www.jeju.go.kr/lib/index.htm"
+        url: "https://www.jeju.go.kr/lib/index.htm",
+        image: "images/bt-20261219-jeju-kimsungra.jpg",
       },
       {
         id: "bt-20261220-jeju-anjaeha",
@@ -881,7 +990,8 @@
         fee: "무료",
         isFree: true,
         note: "제주 한라도서관 동네책방 겨울 북토크 · 번역 과정과 동물의 감정 연구 · 15~20명",
-        url: "https://www.jeju.go.kr/lib/index.htm"
+        url: "https://www.jeju.go.kr/lib/index.htm",
+        image: "images/bt-20261220-jeju-anjaeha.jpg",
       },
       {
         id: "bt-20261220-jeju-shinhaekyung",
@@ -897,7 +1007,8 @@
         fee: "무료",
         isFree: true,
         note: "제주 한라도서관 동네책방 겨울 북토크 · 앤 카슨의 생애와 작품, 번역 이야기 · 15~20명",
-        url: "https://www.jeju.go.kr/lib/index.htm"
+        url: "https://www.jeju.go.kr/lib/index.htm",
+        image: "images/bt-20261220-jeju-shinhaekyung.jpg",
       },
       {
         id: "bt-20261217-salt-kwakyein",
@@ -913,7 +1024,8 @@
         fee: "10,000원",
         isFree: false,
         note: "곽예인 첫 소설 출간 기념 곽예인 × 안담 대담 · 화이트 리버 주최",
-        url: "https://x.com/0_uro_/status/2130229289828450754"
+        url: "https://x.com/0_uro_/status/2130229289828450754",
+        image: "images/bt-20261217-salt-kwakyein.jpg",
       },
       {
         id: "bt-20261218-namsantown-kimhyejin",
@@ -929,7 +1041,8 @@
         fee: "무료",
         isFree: true,
         note: "서울형 작가와의 만남 '작가힙톡' · 중구구립도서관 프로그램",
-        url: "https://seoulzine.com/14862"
+        url: "https://seoulzine.com/14862",
+        image: "images/bt-20261218-namsantown-kimhyejin.jpg",
       },
       {
         id: "bt-20261211-gyeonggi-shinjihye",
@@ -945,7 +1058,8 @@
         fee: "무료",
         isFree: true,
         note: "100명 선착순 · 12/11까지 신청 (경기도서관 031-8008-4613)",
-        url: "https://nextbooktalk.com/e/gglib-20261211-shinjihye/"
+        url: "https://nextbooktalk.com/e/gglib-20261211-shinjihye/",
+        image: "images/bt-20261211-gyeonggi-shinjihye.jpg",
       },
       {
         id: "bt-20261212-janggi-choijiye",
@@ -961,7 +1075,8 @@
         fee: "무료",
         isFree: true,
         note: "초등 1~3학년 20명 · 12/10까지 신청 (031-5186-4677)",
-        url: "https://nextbooktalk.com/e/news-20261212-choijiye/"
+        url: "https://nextbooktalk.com/e/news-20261212-choijiye/",
+        image: "images/bt-20261212-janggi-choijiye.jpg",
       },
       {
         id: "bt-20261212-seongdong-woo",
@@ -977,7 +1092,8 @@
         fee: "무료",
         isFree: true,
         note: "초등 3~6학년 30명 · 12/11까지 접수 (02-2204-6436)",
-        url: "https://seoulzine.com/14433"
+        url: "https://seoulzine.com/14433",
+        image: "images/bt-20261212-seongdong-woo.jpg",
       },
       {
         id: "bt-20261212-dogok-yangseon",
@@ -993,7 +1109,8 @@
         fee: "무료",
         isFree: true,
         note: "강남구립도서관 정회원 20명 · 12/11까지 신청 (1644-3227)",
-        url: "https://library.gangnam.go.kr/intro/menu/10045/program/30013/lectureDetail.do?lectureIdx=34371"
+        url: "https://library.gangnam.go.kr/intro/menu/10045/program/30013/lectureDetail.do?lectureIdx=34371",
+        image: "images/bt-20261212-dogok-yangseon.jpg",
       },
       {
         id: "bt-20261212-cheonho-sohwi",
@@ -1009,7 +1126,8 @@
         fee: "문의 확인",
         isFree: false,
         note: "초등 1~3학년 20명 · 정원 마감, 대기 신청 가능 (02-488-7223)",
-        url: "https://www.gdlibrary.or.kr/portal/menu/46/tmpr/lctr-evnt/reading/101497"
+        url: "https://www.gdlibrary.or.kr/portal/menu/46/tmpr/lctr-evnt/reading/101497",
+        image: "images/bt-20261212-cheonho-sohwi.jpg",
       },
       {
         id: "bt-20261212-yeongju-gwon",
@@ -1025,7 +1143,8 @@
         fee: "20,000원",
         isFree: false,
         note: "도서·간식·선물 포함 · 사인회 · 영주 100인 독서클럽 '휴' 주최 (010-4535-0852)",
-        url: "https://www.tkonnews.com/news_view.jsp?news_cd=18838"
+        url: "https://www.tkonnews.com/news_view.jsp?news_cd=18838",
+        image: "images/bt-20261212-yeongju-gwon.jpg",
       },
       {
         id: "bt-20261213-yes24-yangseon",
@@ -1041,7 +1160,8 @@
         fee: "2,000원",
         isFree: false,
         note: "유아~초등 저학년 대상 · 그림책 읽기·13번째 문 만들기·사인회 · 12/11까지 신청",
-        url: "https://www.sowonnamu.co.kr/posts/12/648?menuId=52&parentId=51"
+        url: "https://www.sowonnamu.co.kr/posts/12/648?menuId=52&parentId=51",
+        image: "images/bt-20261213-yes24-yangseon.jpg",
       },
       {
         id: "bt-20261215-tamna-joo",
@@ -1057,7 +1177,8 @@
         fee: "무료",
         isFree: true,
         note: "제주시민 30명 · 제주 공공도서관 누리집 접수",
-        url: "https://www.jejuyouth.net/m/bbs/board.php?bo_table=3_1_1_1&page=1&wr_id=7777"
+        url: "https://www.jejuyouth.net/m/bbs/board.php?bo_table=3_1_1_1&page=1&wr_id=7777",
+        image: "images/bt-20261215-tamna-joo.jpg",
       },
       {
         id: "bt-20261216-manguso-zoom",
@@ -1073,7 +1194,8 @@
         fee: "참가비 확인",
         isFree: false,
         note: "50명 · 12/14까지 신청 · 알라딘 북토크",
-        url: "https://www.aladin.co.kr/events/wevent.aspx?EventId=318827"
+        url: "https://www.aladin.co.kr/events/wevent.aspx?EventId=318827",
+        image: "images/bt-20261216-manguso-zoom.jpg",
       },
       {
         id: "bt-20261217-aram-yungoeun",
@@ -1089,7 +1211,8 @@
         fee: "무료",
         isFree: true,
         note: "50명 선착순 · 12/15까지 신청",
-        url: "https://www.goyanglib.or.kr/MF/menu/10969/program/30013/lectureDetail.do?lectureIdx=524122"
+        url: "https://www.goyanglib.or.kr/MF/menu/10969/program/30013/lectureDetail.do?lectureIdx=524122",
+        image: "images/bt-20261217-aram-yungoeun.jpg",
       },
       {
         id: "bt-20261218-busan-heotaejun",
@@ -1105,7 +1228,8 @@
         fee: "10,000원",
         isFree: false,
         note: "25명 선착순 · 12/16까지 신청",
-        url: "https://byartscenter.or.kr/03_ctl/ctl02_view.asp?idx=52"
+        url: "https://byartscenter.or.kr/03_ctl/ctl02_view.asp?idx=52",
+        image: "images/bt-20261218-busan-heotaejun.jpg",
       },
       {
         id: "bt-20261219-yes24-kimgyeongmi",
@@ -1121,7 +1245,8 @@
         fee: "유료 (예매)",
         isFree: false,
         note: "주제 '소중한 사람과 함께하는 시간' · 12/17까지 응모",
-        url: "https://m.yes24.com/yescalendar"
+        url: "https://m.yes24.com/yescalendar",
+        image: "images/bt-20261219-yes24-kimgyeongmi.jpg",
       },
       {
         id: "bt-20261219-busan-jeonbora",
@@ -1137,7 +1262,8 @@
         fee: "문의 확인",
         isFree: false,
         note: "성인 50명 · 12/15(화) 10시부터 부산도서관 누리집 신청 (051-310-5442)",
-        url: "https://eventnews.co.kr/events/31648"
+        url: "https://eventnews.co.kr/events/31648",
+        image: "images/bt-20261219-busan-jeonbora.jpg",
       },
       {
         id: "bt-20261209-daegu",
@@ -1152,7 +1278,8 @@
         fee: "문의 확인",
         isFree: false,
         note: "40여 년 문우의 인연 · 사인회 진행",
-        url: "https://www.imaeil.com/page/view/2026120110195943751"
+        url: "https://www.imaeil.com/page/view/2026120110195943751",
+        image: "images/bt-20261209-daegu.jpg",
       },
       {
         id: "bt-20261209-guri",
@@ -1167,7 +1294,8 @@
         fee: "무료",
         isFree: true,
         note: "구리시민 성인 20명 내외 · 구리시립도서관 접수",
-        url: "https://onpamedia.com/guri-inchang-library-anne-carson/"
+        url: "https://onpamedia.com/guri-inchang-library-anne-carson/",
+        image: "images/bt-20261209-guri.jpg",
       },
       {
         id: "bt-20261210-kyobo",
@@ -1183,7 +1311,8 @@
         fee: "무료",
         isFree: true,
         note: "당첨 발표 12/8(화)",
-        url: "https://store.kyobobook.co.kr/culture/bora-show/881"
+        url: "https://store.kyobobook.co.kr/culture/bora-show/881",
+        image: "images/bt-20261210-kyobo.jpg",
       },
       {
         id: "bt-20261211-yes24",
@@ -1199,7 +1328,8 @@
         fee: "티켓 예매",
         isFree: false,
         note: "X(@yes24_official) · 앤 카슨 대담 포함 12개 프로그램",
-        url: "https://event.yes24.com/result/2026?p=program"
+        url: "https://event.yes24.com/result/2026?p=program",
+        image: "images/bt-20261211-yes24.jpg",
       },
       {
         id: "bt-20261211-annecarson-x",
@@ -1215,7 +1345,8 @@
         fee: "10,000원",
         isFree: false,
         note: "X(@hani_book) · 정원 90명 · 기념 선물 증정",
-        url: "https://x.com/hani_book/status/2128756275559497733"
+        url: "https://x.com/hani_book/status/2128756275559497733",
+        image: "images/bt-20261211-annecarson-x.jpg",
       },
       {
         id: "bt-20261211-jeonju-x",
@@ -1231,7 +1362,8 @@
         fee: "문의 확인",
         isFree: false,
         note: "X(@todakbookshop) · 구글폼 참가 신청",
-        url: "https://x.com/todakbookshop/status/2128063177086955730"
+        url: "https://x.com/todakbookshop/status/2128063177086955730",
+        image: "images/bt-20261211-jeonju-x.jpg",
       },
       {
         id: "bt-20261211-seoullib",
@@ -1246,7 +1378,8 @@
         fee: "무료",
         isFree: true,
         note: "불안의 시대를 의젓하게 살아가는 법",
-        url: "https://seoulzine.com/14862"
+        url: "https://seoulzine.com/14862",
+        image: "images/bt-20261211-seoullib.jpg",
       },
       {
         id: "bt-20261211-siheung",
@@ -1261,7 +1394,8 @@
         fee: "무료",
         isFree: true,
         note: "서울형 작가와의 만남 작가힙톡 · 금천구립도서관 접수",
-        url: "https://seoulzine.com/14862"
+        url: "https://seoulzine.com/14862",
+        image: "images/bt-20261211-siheung.jpg",
       },
       {
         id: "bt-20261212-gwangju",
@@ -1276,7 +1410,8 @@
         fee: "무료",
         isFree: true,
         note: "선착순 30명 · 동구도서관 누리집·전화 신청",
-        url: "https://www.welfarehello.com/community/hometownNews/2026-%EC%B1%85%EC%A0%95%EC%9B%90%EB%8F%84%EC%84%9C%EA%B4%80-%EC%A1%B0%EC%9D%B5%EC%88%98-%EC%9E%91%EA%B0%80%EC%99%80%EC%9D%98-%EB%A7%8C%EB%82%A8-%EC%B0%B8%EC%97%AC%EC%9E%90-%EB%AA%A8%EC%A7%91--b73e8ce5-8eaf-4757-a8cf-1ce9a6a72523"
+        url: "https://www.welfarehello.com/community/hometownNews/2026-%EC%B1%85%EC%A0%95%EC%9B%90%EB%8F%84%EC%84%9C%EA%B4%80-%EC%A1%B0%EC%9D%B5%EC%88%98-%EC%9E%91%EA%B0%80%EC%99%80%EC%9D%98-%EB%A7%8C%EB%82%A8-%EC%B0%B8%EC%97%AC%EC%9E%90-%EB%AA%A8%EC%A7%91--b73e8ce5-8eaf-4757-a8cf-1ce9a6a72523",
+        image: "images/bt-20261212-gwangju.jpg",
       },
       {
         id: "bt-20261212-kimyidum-x",
@@ -1292,7 +1427,8 @@
         fee: "문의 확인",
         isFree: false,
         note: "X(@bkbook1996) · 불광문고 아홉 번째 북토크",
-        url: "https://x.com/bkbook1996/status/2128433398385610994"
+        url: "https://x.com/bkbook1996/status/2128433398385610994",
+        image: "images/bt-20261212-kimyidum-x.jpg",
       },
       {
         id: "bt-20261215-aladin-x",
@@ -1308,7 +1444,8 @@
         fee: "알라딘 확인",
         isFree: false,
         note: "X(@aladinbook) · 알라딘 이벤트 페이지 접수",
-        url: "https://www.aladin.co.kr/events/wevent.aspx?EventId=318699"
+        url: "https://www.aladin.co.kr/events/wevent.aspx?EventId=318699",
+        image: "images/bt-20261215-aladin-x.jpg",
       },
       {
         id: "bt-20261216-podo-sns",
@@ -1324,7 +1461,7 @@
         fee: "문의 확인",
         isFree: false,
         note: "Threads(@podo.books.1) · 12/16부터 책 전시 병행",
-        url: "https://www.threads.com/@podo.books.1"
+        url: "https://www.threads.com/@podo.books.1",
       },
       {
         id: "bt-20261216-dogok",
@@ -1340,7 +1477,8 @@
         isFree: true,
         hot: "잔여 5석",
         note: "12/15 18시 마감 · 강남구통합도서관 로그인 필요",
-        url: "https://library.gangnam.go.kr/dogoklib/menu/10116/program/30013/lectureDetail.do?currentPageNo=1&searchCategory=&manageCd=MA&searchStatusCd=&lectureIdx=34293"
+        url: "https://library.gangnam.go.kr/dogoklib/menu/10116/program/30013/lectureDetail.do?currentPageNo=1&searchCategory=&manageCd=MA&searchStatusCd=&lectureIdx=34293",
+        image: "images/bt-20261216-dogok.jpg",
       },
       {
         id: "bt-20261218-songijeong",
@@ -1355,7 +1493,8 @@
         fee: "무료",
         isFree: true,
         note: "성인 30명(대기 10명) · 중구구립도서관 누리집",
-        url: "https://tamtamnewsletter.com/a/2026-12-04/jung/jung-yoon-gooeun"
+        url: "https://tamtamnewsletter.com/a/2026-12-04/jung/jung-yoon-gooeun",
+        image: "images/bt-20261218-songijeong.jpg",
       },
       {
         id: "bt-20261218-heejung",
@@ -1370,7 +1509,8 @@
         fee: "무료",
         isFree: true,
         note: "죽음의 곁에서 발견한 애도의 의미",
-        url: "https://seoulzine.com/14862"
+        url: "https://seoulzine.com/14862",
+        image: "images/bt-20261218-heejung.jpg",
       },
       {
         id: "bt-20261218-euntteurak",
@@ -1385,7 +1525,8 @@
         fee: "무료",
         isFree: true,
         note: "지역주민 50명 선착순 · 은뜨락도서관 누리집",
-        url: "http://www.hfire.or.kr/index.php?document_srl=3113293&mid=sub06_library&page=1"
+        url: "http://www.hfire.or.kr/index.php?document_srl=3113293&mid=sub06_library&page=1",
+        image: "images/bt-20261218-euntteurak.jpg",
       },
       {
         id: "bt-20261219-kimaeran",
@@ -1401,7 +1542,8 @@
         fee: "무료",
         isFree: true,
         note: "고양 독서동아리 축제 <책은 핑계고> · 정원 45명 사전신청",
-        url: "https://ggzine.com/17642"
+        url: "https://ggzine.com/17642",
+        image: "images/bt-20261219-kimaeran.jpg",
       },
       {
         id: "bt-20261220-gyeonggi",
@@ -1416,7 +1558,8 @@
         fee: "무료",
         isFree: true,
         note: "플래닛을 만나다 · 창작 뒷이야기 및 질의응답",
-        url: "https://www.newspim.com/news/view/20261118000288"
+        url: "https://www.newspim.com/news/view/20261118000288",
+        image: "images/bt-20261220-gyeonggi.jpg",
       },
       {
         id: "bt-20261220-jeongbora",
@@ -1432,7 +1575,8 @@
         fee: "공지 확인",
         isFree: false,
         note: "Threads(@walking_with_book) · 네이버폼 신청",
-        url: "https://www.threads.com/@walking_with_book"
+        url: "https://www.threads.com/@walking_with_book",
+        image: "images/bt-20261220-jeongbora.jpg",
       },
       {
         id: "bt-20261214-leesula",
@@ -1448,7 +1592,8 @@
         fee: "알라딘 확인",
         isFree: false,
         note: "신청기간 11/30 ~ 12/10",
-        url: "https://www.aladin.mom/events/wevent_author.aspx"
+        url: "https://www.aladin.mom/events/wevent_author.aspx",
+        image: "images/bt-20261214-leesula.jpg",
       },
       {
         id: "bt-20261217-seoije",
@@ -1464,7 +1609,8 @@
         fee: "유료 예약",
         isFree: false,
         note: "합정역 진부책방 낭독회 프로그램",
-        url: "https://jinbubooks.com/events"
+        url: "https://jinbubooks.com/events",
+        image: "images/bt-20261217-seoije.jpg",
       },
       {
         id: "bt-20261219-yojo",
@@ -1480,7 +1626,8 @@
         fee: "알라딘 확인",
         isFree: false,
         note: "신청기간 11/23 ~ 12/17",
-        url: "https://www.aladin.mom/events/wevent_author.aspx"
+        url: "https://www.aladin.mom/events/wevent_author.aspx",
+        image: "images/bt-20261219-yojo.jpg",
       },
       {
         id: "bt-20261226-snu",
@@ -1496,7 +1643,8 @@
         fee: "무료",
         isFree: true,
         note: "12/26 ~ 1/30 총 6회 · 접수 ~12/20 선착순",
-        url: "https://www.snu.ac.kr/snunow/events?bbsidx=179330&md=v"
+        url: "https://www.snu.ac.kr/snunow/events?bbsidx=179330&md=v",
+        image: "images/bt-20261226-snu.jpg",
       },
       {
         id: "bt-20270105-jeonghoseung",
@@ -1512,7 +1660,7 @@
         fee: "무료",
         isFree: true,
         note: "신청 페이지는 개최 1주일 전(12/29경) 오픈",
-        url: "https://jeonghoseung.sscf.or.kr/~jhslit/pages/index.htm?intro_ck=1"
+        url: "https://jeonghoseung.sscf.or.kr/~jhslit/pages/index.htm?intro_ck=1",
       },
       {
         id: "bt-20270116-paju",
@@ -1528,7 +1676,8 @@
         fee: "무료",
         isFree: true,
         note: "예비 초등 2~3학년 15명 · 접수 2027.1.5 ~ 1.14",
-        url: "https://lib.paju.go.kr/jrlib/lectureDetail.do?lectureIdx=58466"
+        url: "https://lib.paju.go.kr/jrlib/lectureDetail.do?lectureIdx=58466",
+        image: "images/bt-20270116-paju.jpg",
       },
       {
         id: "bt-20270119-haha",
@@ -1544,7 +1693,8 @@
         fee: "20,000원",
         isFree: false,
         note: "도서 2권 증정 · 1/28~31 온라인 녹화 시청 가능",
-        url: "https://slj.co.kr/bbs/board.php?bo_table=notice&page=4&wr_id=728"
+        url: "https://slj.co.kr/bbs/board.php?bo_table=notice&page=4&wr_id=728",
+        image: "images/bt-20270119-haha.jpg",
       },
       {
         id: "bt-20270122-text",
@@ -1560,7 +1710,8 @@
         fee: "회차 입장",
         isFree: false,
         note: "시간별 입장제 · 알라딘 온라인 기획전 연계",
-        url: "https://chatbetemedia.com/article/1607/"
+        url: "https://chatbetemedia.com/article/1607/",
+        image: "images/bt-20270122-text.jpg",
       },
       {
         id: "bt-20261215-leesuyeon-blog",
@@ -1576,7 +1727,8 @@
         fee: "20,000원",
         isFree: false,
         note: "네이버블로그 안내 · 한겨레교육 KIDSBOOK",
-        url: "https://m.blog.naver.com/cjstlsdo/224361816880"
+        url: "https://m.blog.naver.com/cjstlsdo/224361816880",
+        image: "images/bt-20261215-leesuyeon-blog.jpg",
       },
       {
         id: "bt-20261211-choiina-sns",
@@ -1592,7 +1744,8 @@
         fee: "무료",
         isFree: true,
         note: "책방 공식 인스타그램(@choiinabooks) 신청 안내",
-        url: "https://www.lak.co.kr/news/boardview.php?id=24449"
+        url: "https://www.lak.co.kr/news/boardview.php?id=24449",
+        image: "images/bt-20261211-choiina-sns.jpg",
       },
       {
         id: "bt-20261216-singil",
@@ -1608,7 +1761,8 @@
         fee: "무료",
         isFree: true,
         note: "선착순 40명 · 영등포구립도서관 신청",
-        url: "https://tamtamnewsletter.com/a/2026-11-27/yeongdeungpo/yeongdeungpo-sinillib"
+        url: "https://tamtamnewsletter.com/a/2026-11-27/yeongdeungpo/yeongdeungpo-sinillib",
+        image: "images/bt-20261216-singil.jpg",
       },
       {
         id: "bt-20261219-songpa",
@@ -1624,7 +1778,8 @@
         fee: "무료",
         isFree: true,
         note: "초등학생 이상 80명 · 접수 12/5 ~ 12/17",
-        url: "https://hrbook.co.kr/songpa-geulmaru-egypt-myth-booktalk-2026/"
+        url: "https://hrbook.co.kr/songpa-geulmaru-egypt-myth-booktalk-2026/",
+        image: "images/bt-20261219-songpa.jpg",
       },
       {
         id: "bt-20261215-taiwan-blog",
@@ -1640,7 +1795,7 @@
         fee: "회당 35,000원",
         isFree: false,
         note: "네이버블로그 북토크·강연 모음",
-        url: "https://m.blog.naver.com/cjstlsdo/224361816880"
+        url: "https://m.blog.naver.com/cjstlsdo/224361816880",
       },
       {
         id: "bt-20261218-woori-blog",
@@ -1656,7 +1811,7 @@
         fee: "무료",
         isFree: true,
         note: "네이버블로그 서울 문화행사 안내",
-        url: "https://m.blog.naver.com/yamyam_rabbit/224427618381"
+        url: "https://m.blog.naver.com/yamyam_rabbit/224427618381",
       },
       {
         id: "bt-20261224-seogang-blog",
@@ -1672,7 +1827,7 @@
         fee: "무료",
         isFree: true,
         note: "네이버블로그 서울 문화행사 안내",
-        url: "https://m.blog.naver.com/yamyam_rabbit/224427618381"
+        url: "https://m.blog.naver.com/yamyam_rabbit/224427618381",
       },
       {
         id: "bt-20270106-yangpyeong-blog",
@@ -1688,7 +1843,7 @@
         fee: "유료 과정",
         isFree: false,
         note: "네이버블로그 강연·모임 안내",
-        url: "https://m.blog.naver.com/cjstlsdo/224361816880"
+        url: "https://m.blog.naver.com/cjstlsdo/224361816880",
       },
       {
         id: "bt-20261209-kyobo-cho",
@@ -1704,7 +1859,8 @@
         fee: "무료",
         isFree: true,
         note: "교보문고 보라토크 · 발표 12/7(월)",
-        url: "https://store.kyobobook.co.kr/culture/bora-show/880"
+        url: "https://store.kyobobook.co.kr/culture/bora-show/880",
+        image: "images/bt-20261209-kyobo-cho.jpg",
       },
       {
         id: "bt-20261212-aladin-sf",
@@ -1720,7 +1876,8 @@
         fee: "5,000원",
         isFree: false,
         note: "알라딘 북토크 · 정원 50명 · 북토크 후 사인회",
-        url: "https://www.aladin.co.kr/events/wevent.aspx?EventId=318280"
+        url: "https://www.aladin.co.kr/events/wevent.aspx?EventId=318280",
+        image: "images/bt-20261212-aladin-sf.jpg",
       },
       {
         id: "bt-20261212-yes24-guui",
@@ -1736,7 +1893,8 @@
         fee: "5,000원",
         isFree: false,
         note: "예스24 클래스24 · 응모 ~12/10",
-        url: "https://m.yes24.com/Class"
+        url: "https://m.yes24.com/Class",
+        image: "images/bt-20261212-yes24-guui.jpg",
       },
       {
         id: "bt-20261214-kyobo-ban",
@@ -1752,7 +1910,8 @@
         fee: "무료",
         isFree: true,
         note: "교보문고 보라토크 · 발표 12/11(금)",
-        url: "https://store.kyobobook.co.kr/culture/bora-show/884"
+        url: "https://store.kyobobook.co.kr/culture/bora-show/884",
+        image: "images/bt-20261214-kyobo-ban.jpg",
       },
       {
         id: "bt-20261215-aladin-indie",
@@ -1768,7 +1927,8 @@
         fee: "10,000원",
         isFree: false,
         note: "알라딘 북토크 티켓 예매",
-        url: "https://www.aladin.co.kr/shop/common/wseriesitem.aspx?SRID=1183055"
+        url: "https://www.aladin.co.kr/shop/common/wseriesitem.aspx?SRID=1183055",
+        image: "images/bt-20261215-aladin-indie.jpg",
       },
       {
         id: "bt-20261215-yes24-mokdong",
@@ -1784,7 +1944,8 @@
         fee: "무료",
         isFree: true,
         note: "예스24 캘린더 · 응모 ~12/13, 발표 12/14",
-        url: "https://m.yes24.com/yescalendar"
+        url: "https://m.yes24.com/yescalendar",
+        image: "images/bt-20261215-yes24-mokdong.jpg",
       },
       {
         id: "bt-20261217-aladin-heo",
@@ -1800,7 +1961,8 @@
         fee: "5,000원",
         isFree: false,
         note: "알라딘 북토크 · 정원 50명 · 신청 ~12/14",
-        url: "https://www.aladin.co.kr/events/wevent.aspx?EventId=318700"
+        url: "https://www.aladin.co.kr/events/wevent.aspx?EventId=318700",
+        image: "images/bt-20261217-aladin-heo.jpg",
       },
       {
         id: "bt-20261219-yes24-leejieun",
@@ -1816,7 +1978,8 @@
         fee: "19,000원",
         isFree: false,
         note: "예스24 클래스24 · 응모 ~12/17",
-        url: "https://m.yes24.com/Class"
+        url: "https://m.yes24.com/Class",
+        image: "images/bt-20261219-yes24-leejieun.jpg",
       },
       {
         id: "bt-20270109-yes24-jang",
@@ -1832,7 +1995,8 @@
         fee: "무료",
         isFree: true,
         note: "예스24 클래스24 · 2027년 1월 일정",
-        url: "https://m.yes24.com/Class"
+        url: "https://m.yes24.com/Class",
+        image: "images/bt-20270109-yes24-jang.jpg",
       },
       {
         id: "bt-20270203-kimyeonsu",
@@ -1848,7 +2012,8 @@
         fee: "무료",
         isFree: true,
         note: "정원 80명 · 신청 2026.12.1 ~ 2027.1.27",
-        url: "https://icpg.inu.ac.kr/main/plncrs/view.do?lctr_sn=8133&search=dS9QbEhHYUZodXdYZmtnTkp0YXpkdz09"
+        url: "https://icpg.inu.ac.kr/main/plncrs/view.do?lctr_sn=8133&search=dS9QbEhHYUZodXdYZmtnTkp0YXpkdz09",
+        image: "images/bt-20270203-kimyeonsu.jpg",
       },
       {
         id: "bt-20261211-mapo",
@@ -1864,7 +2029,8 @@
         fee: "무료",
         isFree: true,
         note: "서울형 작가힙톡 · 도서관 홈페이지 선착순",
-        url: "https://seoulzine.com/14862"
+        url: "https://seoulzine.com/14862",
+        image: "images/bt-20261211-mapo.jpg",
       },
       {
         id: "bt-20261215-baedari",
@@ -1880,7 +2046,8 @@
         fee: "무료",
         isFree: true,
         note: "평택시 배다리도서관 홈페이지·전화(031-8024-5467) 신청",
-        url: "https://ggzine.com/18038"
+        url: "https://ggzine.com/18038",
+        image: "images/bt-20261215-baedari.jpg",
       },
       {
         id: "bt-20261226-culturalpolitics",
@@ -1896,7 +2063,8 @@
         fee: "만24세 이하 무료 / 만25세 이상 10,000원",
         isFree: false,
         note: "신촌문화정치연구그룹 회원 5,000원 · 사전 링크 신청",
-        url: "https://www.culturalpolitics.kr/post/%EC%84%B8%EA%B3%84%EC%97%90-%EC%86%8D%ED%95%9C%EB%8B%A4%EB%8A%94-%EA%B2%83-%EB%B6%81%ED%86%A0%ED%81%AC-%EA%B0%9C%EC%B5%9C"
+        url: "https://www.culturalpolitics.kr/post/%EC%84%B8%EA%B3%84%EC%97%90-%EC%86%8D%ED%95%9C%EB%8B%A4%EB%8A%94-%EA%B2%83-%EB%B6%81%ED%86%A0%ED%81%AC-%EA%B0%9C%EC%B5%9C",
+        image: "images/bt-20261226-culturalpolitics.jpg",
       },
       {
         id: "bt-20261212-asan-baek",
@@ -1912,7 +2080,8 @@
         fee: "무료",
         isFree: true,
         note: "아산시립도서관 회원·아산시민 누리집 또는 전화 신청",
-        url: "https://www.dstoday.co.kr/html/view.html?idx=705819"
+        url: "https://www.dstoday.co.kr/html/view.html?idx=705819",
+        image: "images/bt-20261212-asan-baek.jpg",
       },
       {
         id: "bt-20261212-osan-jeong",
@@ -1928,7 +2097,8 @@
         fee: "무료",
         isFree: true,
         note: "오산시 중앙도서관 누리집 안내 확인",
-        url: "https://www.osanlibrary.go.kr/jungang/bbs/20001/bbsPostDetail.do?postIdx=552785"
+        url: "https://www.osanlibrary.go.kr/jungang/bbs/20001/bbsPostDetail.do?postIdx=552785",
+        image: "images/bt-20261212-osan-jeong.jpg",
       },
       {
         id: "bt-20261212-sontaeksu-x",
@@ -1944,7 +2114,8 @@
         fee: "15,000원",
         isFree: false,
         note: "네이버 폼 신청 · 손택수 시인 크리스마스 선물 증정",
-        url: "https://x.com/mull296/status/2129554766258897336"
+        url: "https://x.com/mull296/status/2129554766258897336",
+        image: "images/bt-20261212-sontaeksu-x.jpg",
       },
       {
         id: "bt-20261212-gangjin-moon",
@@ -1960,7 +2131,8 @@
         fee: "무료",
         isFree: true,
         note: "12월 10일까지 네이버폼 또는 전화(061-430-3832) 신청",
-        url: "https://newsgj.kr/View.aspx?No=4344228"
+        url: "https://newsgj.kr/View.aspx?No=4344228",
+        image: "images/bt-20261212-gangjin-moon.jpg",
       },
       {
         id: "bt-20261215-jominjin-x",
@@ -1976,7 +2148,8 @@
         fee: "도서 포함 신청",
         isFree: false,
         note: "알라딘 상품 페이지에서 신청",
-        url: "https://www.aladin.co.kr/shop/wproduct.aspx?start=short&ItemId=407953056"
+        url: "https://www.aladin.co.kr/shop/wproduct.aspx?start=short&ItemId=407953056",
+        image: "images/bt-20261215-jominjin-x.jpg",
       },
       {
         id: "bt-20261218-kimyunhee-x",
@@ -1992,7 +2165,8 @@
         fee: "10,000원",
         isFree: false,
         note: "선착순 50명 · 알라딘 이벤트 페이지 신청",
-        url: "https://www.aladin.co.kr/events/wevent.aspx?EventId=319266"
+        url: "https://www.aladin.co.kr/events/wevent.aspx?EventId=319266",
+        image: "images/bt-20261218-kimyunhee-x.jpg",
       },
       {
         id: "bt-20261209-suncheon-jeong",
@@ -2008,7 +2182,8 @@
         fee: "무료",
         isFree: true,
         note: "온라인 신청 · 순천시 공식 스레드 안내",
-        url: "https://www.threads.com/@suncheonsi"
+        url: "https://www.threads.com/@suncheonsi",
+        image: "images/bt-20261209-suncheon-jeong.jpg",
       },
       {
         id: "bt-20261212-anseong-lee",
@@ -2024,7 +2199,8 @@
         fee: "무료",
         isFree: true,
         note: "시민 40명 선착순 · 안성 배움e 신청",
-        url: "https://www.siminilbo.co.kr/news/newsview.php?ncode=1160277286157351"
+        url: "https://www.siminilbo.co.kr/news/newsview.php?ncode=1160277286157351",
+        image: "images/bt-20261212-anseong-lee.jpg",
       },
       {
         id: "bt-20261220-seogwipo-book",
@@ -2040,7 +2216,8 @@
         fee: "무료",
         isFree: true,
         note: "12/9 10:00부터 제주 공공도서관 누리집 선착순 접수",
-        url: "https://newsdacom.com/news/view/1065586248480199"
+        url: "https://newsdacom.com/news/view/1065586248480199",
+        image: "images/bt-20261220-seogwipo-book.jpg",
       },
       {
         id: "bt-20261209-seoullib-kang",
@@ -2056,7 +2233,8 @@
         fee: "무료",
         isFree: true,
         note: "18:30 사인회 · 서울도서관 누리집(lib.seoul.go.kr) 신청",
-        url: "https://www.yna.co.kr/view/AKR20261207146800004"
+        url: "https://www.yna.co.kr/view/AKR20261207146800004",
+        image: "images/bt-20261209-seoullib-kang.jpg",
       },
       {
         id: "bt-20261210-seoulbook-poet",
@@ -2072,7 +2250,8 @@
         fee: "무료",
         isFree: true,
         note: "서울책보고 '겨울밤 책방' × 마음산책 북토크",
-        url: "https://editorialtimes.co.kr/news/2944/"
+        url: "https://editorialtimes.co.kr/news/2944/",
+        image: "images/bt-20261210-seoulbook-poet.jpg",
       },
       {
         id: "bt-20261215-yes24-dune",
@@ -2088,7 +2267,8 @@
         fee: "유료 (예매)",
         isFree: false,
         note: "330명 규모 · 12/10 선예매 · 12/11 일반 예매",
-        url: "https://www.ddaily.co.kr/page/view/2026120714412083103"
+        url: "https://www.ddaily.co.kr/page/view/2026120714412083103",
+        image: "images/bt-20261215-yes24-dune.jpg",
       },
       {
         id: "bt-20261218-seoulbook-achimdal",
@@ -2104,7 +2284,8 @@
         fee: "무료",
         isFree: true,
         note: "18:00~21:00 · 시민 누구나 무료 참여",
-        url: "https://editorialtimes.co.kr/news/2944/"
+        url: "https://editorialtimes.co.kr/news/2944/",
+        image: "images/bt-20261218-seoulbook-achimdal.jpg",
       },
       {
         id: "bt-20261219-aladin-kimgeumhee",
@@ -2120,7 +2301,8 @@
         fee: "유료 (예매)",
         isFree: false,
         note: "친필 사인본 출간 기념 · 알라딘 이벤트 신청",
-        url: "https://www.aladin.co.kr/events/wevent.aspx?EventId=319372"
+        url: "https://www.aladin.co.kr/events/wevent.aspx?EventId=319372",
+        image: "images/bt-20261219-aladin-kimgeumhee.jpg",
       },
       {
         id: "bt-20261212-eoullim-kimsoyoung",
@@ -2136,7 +2318,8 @@
         fee: "무료",
         isFree: true,
         note: "서울시 어울림플라자 홈페이지 신청",
-        url: "https://seouleoullim.or.kr/site/course/list?t=CH"
+        url: "https://seouleoullim.or.kr/site/course/list?t=CH",
+        image: "images/bt-20261212-eoullim-kimsoyoung.jpg",
       },
       {
         id: "bt-20261209-yeoldudal-song",
@@ -2152,7 +2335,8 @@
         fee: "20,000원",
         isFree: false,
         note: "노회찬재단 구술생애사팀 · 초승달회원 10% 할인",
-        url: "https://x.com/hcroh6411/status/2130142830287073309"
+        url: "https://x.com/hcroh6411/status/2130142830287073309",
+        image: "images/bt-20261209-yeoldudal-song.jpg",
       },
       {
         id: "bt-20261212-yes24-daegu-son",
@@ -2168,7 +2352,8 @@
         fee: "5,000원",
         isFree: false,
         note: "~12/10(목)까지 신청",
-        url: "https://www.yes24.com/product/goods/202747181"
+        url: "https://www.yes24.com/product/goods/202747181",
+        image: "images/bt-20261212-yes24-daegu-son.jpg",
       },
       {
         id: "bt-20261212-yes24-busan-kim",
@@ -2184,7 +2369,8 @@
         fee: "5,000원",
         isFree: false,
         note: "~12/10(목)까지 신청",
-        url: "https://www.yes24.com/product/goods/202748323"
+        url: "https://www.yes24.com/product/goods/202748323",
+        image: "images/bt-20261212-yes24-busan-kim.jpg",
       },
       {
         id: "bt-20261211-seoulbotanic-kimshinji",
@@ -2200,7 +2386,8 @@
         fee: "1,000원",
         isFree: false,
         note: "선착순 48명 예약마감 · 12/10(목) 17시까지 취소표 대기 가능",
-        url: "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261117181636216286"
+        url: "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261117181636216286",
+        image: "images/bt-20261211-seoulbotanic-kimshinji.jpg",
       },
       {
         id: "bt-20261214-suncheon-jojintae",
@@ -2216,7 +2403,8 @@
         fee: "문의 확인",
         isFree: false,
         note: "시 낭독·작가와의 대화 (010-3638-6381)",
-        url: "https://www.sunchon123.com/news.php?slug=%EC%A1%B0%EC%A7%84%ED%83%9C-%EC%8B%9C%EC%9D%B8-14%EC%9D%BC-%EC%88%9C%EC%B2%9C%EC%84%9C-%EA%B7%B8%EB%82%A0%EC%9D%80-%EC%96%B8%EC%A0%9C%EB%93%A0%EC%A7%80-%EA%B7%B8-%EC%9D%B4%ED%9B%84%EC%9D%B4%EB%AF%80%EB%A1%9C-%EB%B6%81%ED%86%A0%ED%81%AC-2c65b"
+        url: "https://www.sunchon123.com/news.php?slug=%EC%A1%B0%EC%A7%84%ED%83%9C-%EC%8B%9C%EC%9D%B8-14%EC%9D%BC-%EC%88%9C%EC%B2%9C%EC%84%9C-%EA%B7%B8%EB%82%A0%EC%9D%80-%EC%96%B8%EC%A0%9C%EB%93%A0%EC%A7%80-%EA%B7%B8-%EC%9D%B4%ED%9B%84%EC%9D%B4%EB%AF%80%EB%A1%9C-%EB%B6%81%ED%86%A0%ED%81%AC-2c65b",
+        image: "images/bt-20261214-suncheon-jojintae.jpg",
       },
       {
         id: "bt-20261217-daegu-parkmiran",
@@ -2232,7 +2420,8 @@
         fee: "무료",
         isFree: true,
         note: "제11회 동주문학상 본상 수상 기념 북토크",
-        url: "https://www.imaeil.com/page/view/2026120810293170954"
+        url: "https://www.imaeil.com/page/view/2026120810293170954",
+        image: "images/bt-20261217-daegu-parkmiran.jpg",
       },
       {
         id: "bt-20261219-gangdong-jeongsinjae",
@@ -2248,7 +2437,8 @@
         fee: "문의 확인",
         isFree: false,
         note: "제9시집 출간 기념 북토크쇼",
-        url: "https://koreaartnews.com/post/WolE59zg"
+        url: "https://koreaartnews.com/post/WolE59zg",
+        image: "images/bt-20261219-gangdong-jeongsinjae.jpg",
       },
       {
         id: "bt-20261226-eunpyeong-leejisang",
@@ -2264,7 +2454,8 @@
         fee: "5,000원 (회원 무료)",
         isFree: false,
         note: "선착순 120명 · 12/25까지 홈페이지 예약",
-        url: "https://seoulzine.com/15272"
+        url: "https://seoulzine.com/15272",
+        image: "images/bt-20261226-eunpyeong-leejisang.jpg",
       }
     ];
 
@@ -2336,6 +2527,8 @@
       return `${m}/${day}(${days[d.getDay()]})`;
     }
 
+    const BOOK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.6A2.6 2.6 0 0 1 6.6 3H19v14.4H6.6A2.6 2.6 0 0 0 4 20z"/><path d="M4 20a2.6 2.6 0 0 1 2.6-2.6H19V21H6.6A2.6 2.6 0 0 1 4 20z"/></svg>';
+
     function render() {
       updateFavCount();
 
@@ -2395,11 +2588,18 @@
             </div>
             <button class="fav-btn ${fav ? "active" : ""}" type="button" aria-label="찜하기">${fav ? "♥" : "♡"}</button>
           </div>
-          <h2 class="talk-title"></h2>
-          <p class="talk-author"></p>
-          <div class="talk-summary">
-            <div>📍 ${item.place}</div>
-            <div style="color:var(--ink-faint); font-size:13px;">${item.fee} · ${item.note}</div>
+          <div class="card-main">
+            ${item.image
+              ? `<div class="talk-thumb"><img src="${item.image}" alt="" loading="lazy" /></div>`
+              : `<div class="talk-thumb ph" aria-hidden="true">${BOOK_SVG}</div>`}
+            <div class="talk-body">
+              <h2 class="talk-title"></h2>
+              <p class="talk-author"></p>
+              <div class="talk-summary">
+                <div>📍 ${item.place}</div>
+                <div style="color:var(--ink-faint); font-size:13px;">${item.fee} · ${item.note}</div>
+              </div>
+            </div>
           </div>
           <div class="card-actions">
             <button class="btn info-btn" type="button">정보 확인</button>
@@ -2423,6 +2623,16 @@
         <span class="badge badge-genre">${item.genre}</span>
         ${item.isFree ? `<span class="badge badge-free">무료</span>` : ""}
       `;
+      const fig = document.getElementById("modalFigure");
+      const figImg = document.getElementById("modalImage");
+      if (item.image) {
+        figImg.src = item.image;
+        figImg.alt = item.title;
+        fig.hidden = false;
+      } else {
+        figImg.removeAttribute("src");
+        fig.hidden = true;
+      }
       document.getElementById("modalTitle").textContent = item.title;
       document.getElementById("modalAuthor").textContent = item.author;
       document.getElementById("modalBook").textContent = item.book;
@@ -2443,6 +2653,15 @@
     document.getElementById("detailBackdrop").addEventListener("click", (e) => {
       if (e.target.id === "detailBackdrop") closeDetailModal();
     });
+
+    const lightbox = document.getElementById("imgLightbox");
+    document.getElementById("modalFigure").addEventListener("click", () => {
+      const src = document.getElementById("modalImage").getAttribute("src");
+      if (!src) return;
+      document.getElementById("imgLightboxImg").src = src;
+      lightbox.classList.add("open");
+    });
+    lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
 
     document.getElementById("monthChips").addEventListener("click", (e) => {
       const btn = e.target.closest(".month-tab");
