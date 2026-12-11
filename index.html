@@ -3692,7 +3692,7 @@
         `;
 
         card.querySelector(".talk-title").textContent = item.title;
-        card.querySelector(".talk-author").textContent = `${item.author} · ${item.book}`;
+        card.querySelector(".talk-author").textContent = item.book ? `${item.author} · ${item.book}` : item.author;
 
         card.querySelector(".fav-btn").addEventListener("click", () => toggleFav(item.id));
         card.querySelector(".info-btn").addEventListener("click", () => openDetailModal(item));
@@ -3719,7 +3719,7 @@
       }
       document.getElementById("modalTitle").textContent = item.title;
       document.getElementById("modalAuthor").textContent = item.author;
-      document.getElementById("modalBook").textContent = item.book;
+      document.getElementById("modalBook").textContent = item.book || "";
       document.getElementById("modalDate").textContent = `${formatDateKorean(item.date)} ${item.time}`;
       document.getElementById("modalPlace").textContent = item.place;
       document.getElementById("modalFee").textContent = item.fee;
