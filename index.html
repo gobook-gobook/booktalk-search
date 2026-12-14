@@ -819,8 +819,8 @@
 
     <div class="toolbar">
       <div class="status-line">
-        <span id="resultCount">고북고북 탐방이 모은 북토크 184건</span>
-        <span class="refresh-link" style="color: var(--ink-faint); font-weight: 500;">2026.12.13 기준</span>
+        <span id="resultCount">고북고북 탐방이 모은 북토크 189건</span>
+        <span class="refresh-link" style="color: var(--ink-faint); font-weight: 500;">2026.12.14 기준</span>
       </div>
       <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
         <button id="sortToggle" class="saved-pill" type="button" aria-label="날짜 정렬 전환">
@@ -836,7 +836,7 @@
     <main id="cardsContainer" class="cards-grid"></main>
 
     <footer style="margin-top:20px; padding:12px 14px; border-radius:12px; background:var(--bg-muted); font-size:12.5px; color:var(--ink-sub); line-height:1.5;">
-      <strong>고북고북 탐방</strong> · 3개월(2026.12 ~ 2027.02) 일정 180건이 담겨 있어요. 1~2월 도서관·서점 북토크는 개최 2~4주 전에 새로 열리는 경우가 많으니, 신청 전에 각 카드의 <em>공식 사이트</em>에서 일정과 접수를 다시 확인해 주세요.<br/>
+      <strong>고북고북 탐방</strong> · 3개월(2026.12 ~ 2027.02) 일정 189건이 담겨 있어요. 1~2월 도서관·서점 북토크는 개최 2~4주 전에 새로 열리는 경우가 많으니, 신청 전에 각 카드의 <em>공식 사이트</em>에서 일정과 접수를 다시 확인해 주세요.<br/>
       <span style="opacity:0.85;">※ <strong>2026 책 읽는 대한민국</strong>(출판진흥원) 연말 대표 행사는 11월에 마무리되었습니다.</span>
     </footer>
   </div>
@@ -2934,14 +2934,18 @@
         book: "일상이 글감이 되는 독서와 쓰기",
         genre: "에세이",
         region: "서울",
+        source: "도서관",
         place: "도곡정보문화도서관 5층 문화살롱",
         date: "2026-12-16",
         time: "19:00 ~ 21:00",
         fee: "무료",
         isFree: true,
-        hot: "잔여 5석",
-        note: "12/15 18시 마감 · 강남구통합도서관 로그인 필요",
+        note: "2026 청년 힙독 「황인찬 시인·김혼비 작가와의 만남」 2차 · 정원 60명 마감(대기 4/20) · 접수 12/15 18시 마감 · 강남구통합도서관 로그인 필요",
         url: "https://library.gangnam.go.kr/dogoklib/menu/10116/program/30013/lectureDetail.do?currentPageNo=1&searchCategory=&manageCd=MA&searchStatusCd=&lectureIdx=34293",
+        links: [
+          { label: "신청 페이지 (2차)", url: "https://library.gangnam.go.kr/dogoklib/menu/10116/program/30013/lectureDetail.do?currentPageNo=1&searchCategory=&manageCd=MA&searchStatusCd=&lectureIdx=34293" },
+          { label: "프로그램 안내 (황인찬·김혼비)", url: "https://library.gangnam.go.kr/dogoklib/20001/bbsPostDetail.do?postIdx=63178" }
+        ],
         image: "images/bt-20261216-dogok.jpg",
       },
       {
@@ -4080,7 +4084,7 @@
         time: "15:00",
         fee: "1만 원 (시집 1권 포함)",
         isFree: false,
-        isNew: true,
+        isNew: false,
         note: "14:30 저자 사인회 · 기타 연주·시조창·시 낭독 · 문의 010-4362-9114",
         url: "https://hgmn.co.kr/article/48216",
         links: [
@@ -4100,7 +4104,7 @@
         time: "11:00",
         fee: "성인 3만 원 (성인1+자녀1 3만 원)",
         isFree: false,
-        isNew: true,
+        isNew: false,
         note: "어른의 마음을 살피는 시선으로 그림책을 다시 읽는 자리 · 문의 02-2138-7373",
         url: "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160493&menuNo=200110",
         links: [
@@ -4120,7 +4124,7 @@
         time: "13:00~15:00",
         fee: "무료 (선착순 20명)",
         isFree: true,
-        isNew: true,
+        isNew: false,
         note: "영종하늘도서관 서점 연계 행사 · 시와 마음의 이야기 · 신청 영종하늘도서관",
         url: "https://www.incheonlib.go.kr/yjs/gnrl/view.do?mnidx=522&nttId=10621",
         links: [
@@ -4141,11 +4145,113 @@
         time: "15:00~17:00",
         fee: "무료 (도민 40명 선착순)",
         isFree: true,
-        isNew: true,
+        isNew: false,
         note: "신청 12/14 10:00~12/22 18:00 제주문학관 누리집 · 기획전 「바람에게 묻다」 연계",
         url: "https://www.jeju.go.kr/lifecycle/notice/allnews.htm?act=view&seq=2044876",
         links: [
           { label: "보도자료 (제주특별자치도)", url: "https://www.jeju.go.kr/lifecycle/notice/allnews.htm?act=view&seq=2044876" }
+        ],
+      },
+      {
+        id: "bt-20261215-pepperoni-bookppang",
+        title: "페퍼로니 북클럽 협력 서점 북토크 (경북 책빵 뉴욕제과점)",
+        author: "페퍼로니 김금희 대표",
+        book: "페퍼로니 북클럽 협력 서점 순회 북토크",
+        genre: "문학",
+        region: "경상",
+        source: "SNS·X",
+        place: "경북 책빵 뉴욕제과점",
+        date: "2026-12-15",
+        time: "19:00",
+        fee: "미표기 (서점 문의)",
+        isFree: false,
+        isNew: true,
+        note: "2027년에도 대전 오케이 슬로울리(3월)·서울 포핸즈 스토리(3월)·부산 마주서가·읽는 마음(4월)·서울 책방연희(5월)·부산 나락서점(8월)·서울 북적임(9월) 순회 예정 · 문의 인스타 @pepperonipublisher",
+        url: "https://www.instagram.com/p/DgXCGDjk6L4/",
+        links: [
+          { label: "인스타 공지 (@pepperonipublisher)", url: "https://www.instagram.com/p/DgXCGDjk6L4/" }
+        ],
+      },
+      {
+        id: "bt-20261216-byeolchingudeul-kimhyeonsu",
+        title: "김현수 『마음의 귀환』 송년 북토크",
+        author: "김현수 저자 (듀엣 그룹 '처방전' 공연)",
+        book: "『마음의 귀환』",
+        genre: "에세이",
+        region: "서울",
+        source: "SNS·X",
+        place: "별의친구들 4층 교정 (서울 영등포구 선유로54길 13 성연빌딩)",
+        date: "2026-12-16",
+        time: "19:00 ~ 21:00",
+        fee: "2만 원 (도서·음료 제공)",
+        isFree: false,
+        isNew: true,
+        note: "초대 20명 · 하나은행 577-910013-68904 로 참가비 입금 후 minuchin@naver.com 으로 성함·연락처 접수 · 저자 대화+공연+경품 · 주최 별의친구들(후원 북하우스)",
+        url: "https://www.instagram.com/p/DgtYs16ukoY/",
+        links: [
+          { label: "인스타 공지 (@bookhouse_official)", url: "https://www.instagram.com/p/DgtYs16ukoY/" }
+        ],
+      },
+      {
+        id: "bt-20261219-mangnyeonhoe",
+        title: "망원동 연말 북페어 「망년회」 · 304낭독회",
+        author: "이주혜 · 백가연 · 정재율 · 신연선 (다람·스위밍꿀·시절·안온북스·핀드)",
+        book: "다섯 문학 출판사의 연말 북페어",
+        genre: "문학",
+        region: "서울",
+        source: "SNS·X",
+        place: "카페핀드 2층 (서울 마포구 동교로 31, 망원동)",
+        date: "2026-12-19",
+        time: "10:00 ~ 20:00",
+        fee: "무료 (입장)",
+        isFree: true,
+        isNew: true,
+        note: "12/19(토)~20(일) 이틀 · 신청 없이 편한 시간에 참석 · 토요일 오전 신간 발표회, 304낭독회와 작가 행사 · 책 2권 구입 시 작가·출판사 굿즈 증정",
+        url: "https://www.instagram.com/p/Df3uKGekTYC/",
+        links: [
+          { label: "인스타 공지 (@pinnedbooks)", url: "https://www.instagram.com/p/Df3uKGekTYC/" }
+        ],
+      },
+      {
+        id: "bt-20261217-changwon-goyangiwondae",
+        title: "김소미 작가 『고양이 원정대』 북토크 (창원 냥집사 학교)",
+        author: "김소미 동화작가",
+        book: "『고양이 원정대』",
+        genre: "동화",
+        region: "경상",
+        source: "지자체",
+        place: "펫빌리지 반려동물 문화센터 2층 (경남 창원시 성산구)",
+        date: "2026-12-17",
+        time: "19:00 ~ 21:00",
+        fee: "무료",
+        isFree: true,
+        isNew: true,
+        note: "12/10(목)·12/17(목) 중 희망일 선택 · 회차별 15명(창원시민 우선, 만 12세 이상) · 창원시 통합예약 온라인 접수 12/15까지 · 책 읽고 이야기 나눈 뒤 고양이 집 키링 만들기",
+        url: "https://www.changwon.go.kr/cwportal/10310/10429/10430.web?gcode=1009&idx=888073&amode=view",
+        links: [
+          { label: "창원시 공지", url: "https://www.changwon.go.kr/cwportal/10310/10429/10430.web?gcode=1009&idx=888073&amode=view" },
+          { label: "통합예약 신청", url: "https://www.changwon.go.kr/booking/10030/10408.web" }
+        ],
+      },
+      {
+        id: "bt-20261223-anyang-jeongranhee",
+        title: "정란희 동화작가 송년 북토크 『아이는 언제 엄마의 팬이 되는가』",
+        author: "정란희 동화작가",
+        book: "『엄마의 팬클럽』 · 『슈퍼보이가 되는 법』 등",
+        genre: "동화",
+        region: "경기",
+        source: "도서관",
+        place: "삼덕도서관 3층 시청각실 (경기 안양시 만안구 병목안로 58)",
+        date: "2026-12-23",
+        time: "10:30 ~ 12:30",
+        fee: "무료",
+        isFree: true,
+        isNew: true,
+        note: "성인 20명 · 정원 마감(대기 10명까지 마감) · 접수 12/5~12/21 안양시립도서관 홈페이지 선착순 · 가족 관계를 문학과 글쓰기로 풀어보는 시간",
+        url: "https://lib.anyang.go.kr/intro/20001/bbsPostDetail.do?postIdx=43262",
+        links: [
+          { label: "안양시립도서관 공지", url: "https://lib.anyang.go.kr/intro/20001/bbsPostDetail.do?postIdx=43262" },
+          { label: "신청 페이지", url: "https://lib.anyang.go.kr/samdeok/menu/11000/program/30015/lectureDetail.do?currentPageNo=1&searchCategory=&manageCd=MH&searchStatusCd=&lectureIdx=13722&targetCd=&categoryIdx=" }
         ],
       },
     ];
